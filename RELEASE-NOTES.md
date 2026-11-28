@@ -2,6 +2,16 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.15.1 (2026-11-28)
+
+A stall-watch fix, plus the delivery changes made since 10.15.0.
+
+- **`stall-watch` times a symlinked transcript by its target.** A Claude Code background task's `.output` path is a symlink to the agent's transcript. The script read the link's own modified time, which never changes, so a busy agent watched through that path was reported STALLED.
+- **The implementer's `DONE` reply carries a self-check line.** It names which **Look for** and project review-guidance checks applied and how each was verified, and delivery sends back a reply without it.
+- **Implementers receive the project's review guidance.** `dispatch-prompt` adds the path of `docs/REVIEW-GUIDANCE.md` to the project rules when the file exists.
+- **A full capture already taken at the final commit is reused** as the final capture when nothing has changed since.
+- **The code reviewer looks for historical views or snapshots that read live settings** where they should read recorded state.
+
 ## v10.15.0 (2026-11-22)
 
 The UX review skill is rewritten around one handoff and renamed from `ux-gate` to `ux-review`. The author of a change captures and checks its own screens, and a reviewer reads a small part of that capture.
