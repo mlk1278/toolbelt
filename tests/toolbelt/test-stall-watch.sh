@@ -42,6 +42,12 @@ set -e
 [ "$code" -eq 124 ] || fail "watch mode exited ($code) with nothing stalled"
 echo "ok - watch mode keeps waiting while agents work"
 
+ln -s "$tmp/fresh.jsonl" "$tmp/link.output"
+touch -h -d '-50 minutes' "$tmp/link.output" 2>/dev/null || touch -h -t "$(date -v-50M +%Y%m%d%H%M)" "$tmp/link.output"
+out=$("$watch" --once --minutes 45 "$tmp/link.output")
+[ -z "$out" ] || fail "a symlink to a fresh transcript was reported by the link's own age" "$out"
+echo "ok - a symlinked transcript is timed by its target"
+
 mkdir -p "$tmp/claude/projects/p/s/subagents" "$tmp/codex/sessions/2026/11/01"
 touch -d '-50 minutes' "$tmp/claude/projects/p/s/subagents/agent-abc123.jsonl" 2>/dev/null ||
   touch -t "$(date -v-50M +%Y%m%d%H%M)" "$tmp/claude/projects/p/s/subagents/agent-abc123.jsonl"
