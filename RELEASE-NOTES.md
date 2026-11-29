@@ -2,6 +2,15 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.16.0 (2026-11-29)
+
+Native Antigravity plugin support for Gemini models, without leaking Claude Code agent definitions into Antigravity installs.
+
+- **Native Antigravity manifest and root `hooks.json`.** `.antigravity-plugin/plugin.json` declares the plugin natively (registered in `.version-bump.json`), and root `hooks.json` registers Antigravity `SessionStart` handlers for `using-toolbelt` and `.toolbelt/routing/antigravity.md`.
+- **Claude Code agent definitions moved to `.claude-plugin/agents/`.** `.claude-plugin/plugin.json` now declares all 14 Claude agents explicitly, keeping root `agents/` absent so `agy plugin install` installs 0 agents instead of importing Claude model definitions.
+- **Antigravity hook and transcript support.** `hooks/session-start` and `hooks/load-routing` detect Antigravity (`PLUGIN_ROOT` or `conversationId` on stdin), resolve workspace `cwd` / `workspacePaths[0]` instead of plugin `PWD`, and emit Antigravity's `injectSteps` `systemMessage` JSON (or `{}` when no routing file is present). `stall-watch` resolves Antigravity conversation transcripts under `ANTIGRAVITY_HOME`.
+- **Antigravity tool reference and bundled Gemini routing.** Added `skills/using-toolbelt/references/antigravity-tools.md` and `skills/agent-routing/routing/antigravity.md` (`gemini-4-neon` and `gemini-4-hydrogen` with cross-harness Claude/Codex reviewers), and updated `using-toolbelt`, `agent-routing`, and `configure-routing`.
+
 ## v10.15.1 (2026-11-28)
 
 A stall-watch fix, plus the delivery changes made since 10.15.0.

@@ -1,7 +1,7 @@
 {
   "name": "toolbelt",
   "description": "Personal agent-skills framework: brainstorming, specs, plans, subagent-driven development, review, and delivery.",
-  "version": "10.15.1",
+  "version": "10.16.0",
   "author": {
     "name": "Mike",
     "email": "m.kirk12@outlook.com"
@@ -16,5 +16,21 @@
     "collaboration",
     "best-practices",
     "workflows"
+  ],
+  "agents": [
+    "./.claude-plugin/agents/fable-5-2-high.md",
+    "./.claude-plugin/agents/fable-5-2-low.md",
+    "./.claude-plugin/agents/fable-5-2-medium.md",
+    "./.claude-plugin/agents/fable-5-2-xhigh.md",
+    "./.claude-plugin/agents/haiku-5-5-high.md",
+    "./.claude-plugin/agents/haiku-5-5-medium.md",
+    "./.claude-plugin/agents/haiku-5-5-xhigh.md",
+    "./.claude-plugin/agents/opus-5-5-high.md",
+    "./.claude-plugin/agents/opus-5-5-low.md",
+    "./.claude-plugin/agents/opus-5-5-medium.md",
+    "./.claude-plugin/agents/sonnet-5-5-high.md",
+    "./.claude-plugin/agents/sonnet-5-5-low.md",
+    "./.claude-plugin/agents/sonnet-5-5-medium.md",
+    "./.claude-plugin/agents/sonnet-5-5-xhigh.md"
   ]
 }

@@ -3,11 +3,15 @@
 
 set -euo pipefail
 
+# Capture Antigravity's PLUGIN_ROOT before deriving our own path.
+AGY_PLUGIN_ROOT="${PLUGIN_ROOT:-}"
+
 # Determine plugin root directory
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 # Claude Code passes the trigger on stdin as {"source": "startup|resume|clear|compact"}.
+# Antigravity passes camelCase protojson on stdin (with "conversationId" and "hookEventName").
 # After a compaction the harness re-injects the invoked skills itself, so the
 # full using-toolbelt text would be paid twice; inject a pointer instead.
 source=""
@@ -15,6 +19,11 @@ hook_input=""
 if [ ! -t 0 ]; then
   IFS= read -r -t 2 -d '' hook_input || true
   source=$(printf '%s' "$hook_input" | sed -n 's/.*"source"[[:space:]]*:[[:space:]]*"\([a-z]*\)".*/\1/p' | head -n 1)
+fi
+
+is_antigravity=0
+if [ -n "$AGY_PLUGIN_ROOT" ] || printf '%s' "$hook_input" | grep -q '"conversationId"'; then
+  is_antigravity=1
 fi
 
 if [ "$source" = "compact" ]; then
@@ -38,9 +47,14 @@ escape_for_json() {
 }
 
 using_toolbelt_escaped=$(escape_for_json "$using_toolbelt_content")
-session_context="<TOOLBELT>\nYou have a toolbelt.\n\n**Below is the full content of your 'toolbelt:using-toolbelt' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_toolbelt_escaped}\n</TOOLBELT>"
+if [ "$is_antigravity" -eq 1 ]; then
+  session_context="<TOOLBELT>\nYou have a toolbelt.\n\n**Below is the full content of your 'toolbelt:using-toolbelt' skill - your introduction to using skills. For all other skills, read their SKILL.md using your file-read tool at the path listed under Available skills:**\n\n${using_toolbelt_escaped}\n</TOOLBELT>"
+else
+  session_context="<TOOLBELT>\nYou have a toolbelt.\n\n**Below is the full content of your 'toolbelt:using-toolbelt' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_toolbelt_escaped}\n</TOOLBELT>"
+fi
 
 # Output context injection as JSON.
+# Antigravity hooks expect injectSteps with a nested systemMessage object.
 # Claude Code hooks expect hookSpecificOutput.additionalContext (nested).
 # Codex and other SDK-standard harnesses expect additionalContext (top-level).
 # Claude Code reads BOTH additional_context and hookSpecificOutput without
@@ -48,7 +62,10 @@ session_context="<TOOLBELT>\nYou have a toolbelt.\n\n**Below is the full content
 #
 # Uses printf instead of heredoc to work around bash 5.3+ heredoc hang.
 # See: https://github.com/obra/superpowers/issues/571
-if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+if [ "$is_antigravity" -eq 1 ]; then
+  # Antigravity sets PLUGIN_ROOT and/or sends camelCase protojson on stdin
+  printf '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "%s"\n      }\n    }\n  ]\n}\n' "$session_context" | cat
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   # Claude Code sets CLAUDE_PLUGIN_ROOT
   printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context" | cat
 else

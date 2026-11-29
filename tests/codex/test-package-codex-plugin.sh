@@ -204,7 +204,7 @@ assert_contains "$output" "SHA-256:" "reports archive checksum"
 extract_archive "$archive" "$extracted"
 
 archive_paths="$(list_archive "$archive" | normalize_archive_paths)"
-unexpected_pattern='(^toolbelt/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)'
+unexpected_pattern='(^toolbelt/|^\.agents/|^\.antigravity-plugin|^hooks/|^hooks\.json$|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)'
 assert_not_matches "$archive_paths" "$unexpected_pattern" "archive excludes source-only paths"
 assert_contains "$archive_paths" ".codex-plugin/plugin.json" "archive includes Codex manifest"
 assert_contains "$archive_paths" "skills/brainstorming/SKILL.md" "archive includes skills"
@@ -212,6 +212,7 @@ assert_contains "$archive_paths" "skills/brainstorming/agents/openai.yaml" "arch
 assert_contains "$archive_paths" "skills/agent-routing/SKILL.md" "archive includes routing skill"
 assert_contains "$archive_paths" "skills/agent-routing/routing/claude.md" "archive includes Claude routing default"
 assert_contains "$archive_paths" "skills/agent-routing/routing/codex.md" "archive includes Codex routing default"
+assert_contains "$archive_paths" "skills/agent-routing/routing/antigravity.md" "archive includes Antigravity routing default"
 assert_contains "$archive_paths" "skills/agent-routing/agents/openai.yaml" "archive includes committed routing metadata"
 for ws_skill in quick-task pr-monitor ux-review delivery; do
   assert_contains "$archive_paths" "skills/$ws_skill/SKILL.md" "archive includes $ws_skill skill"

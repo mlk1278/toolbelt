@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "toolbelt",
+  "displayName": "Toolbelt",
+  "version": "10.16.0",
+  "description": "Personal agent-skills framework: brainstorming, specs, plans, subagent-driven development, review, and delivery.",
+  "logo": "assets/app-icon.png",
+  "suggestedPrompts": [
+    "I've got an idea for something I'd like to build.",
+    "Let's add a feature to this project."
+  ],
+  "author": {
+    "name": "Mike",
+    "url": "https://github.com/mlk1278"
+  },
+  "homepage": "https://github.com/mlk1278/toolbelt",
+  "repository": "https://github.com/mlk1278/toolbelt",
+  "license": "MIT",
+  "keywords": [
+    "brainstorming",
+    "delivery",
+    "skills",
+    "planning",
+    "tdd",
+    "debugging",
+    "code-review",
+    "workflow"
+  ]
+}

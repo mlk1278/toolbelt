@@ -3,27 +3,85 @@
 #
 # Reads .toolbelt/routing/<harness>.md from the main checkout, not the current
 # worktree, so one edit there reaches every branch and worktree. Prints nothing
-# when there is no such file; the agent-routing skill then uses its bundled
-# default. Never fails: a routing problem must not block session start.
+# (or {} under Antigravity) when there is no such file; the agent-routing skill
+# then uses its bundled default. Never fails: a routing problem must not block
+# session start.
 #
 # Usage: load-routing <harness>
 
 harness=${1:-}
-[ -n "$harness" ] || exit 0
 
-git_dir=$(git rev-parse --path-format=absolute --git-dir 2>/dev/null) || exit 0
-common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
+hook_input=""
+if [ ! -t 0 ]; then
+  IFS= read -r -t 2 -d '' hook_input || true
+fi
+
+is_antigravity=0
+if [ -n "${PLUGIN_ROOT:-}" ] || printf '%s' "$hook_input" | grep -q '"conversationId"'; then
+  is_antigravity=1
+fi
+
+finish_empty() {
+  if [ "$is_antigravity" -eq 1 ]; then
+    printf '{}\n'
+  fi
+  exit 0
+}
+
+escape_for_json() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  printf '%s' "$s"
+}
+
+extract_cwd() {
+  local json="$1" dir=""
+  if command -v jq >/dev/null 2>&1; then
+    dir=$(printf '%s' "$json" | jq -r '(.cwd // .workspacePaths[0] // empty)' 2>/dev/null || true)
+  elif command -v python3 >/dev/null 2>&1; then
+    dir=$(printf '%s' "$json" | python3 -c 'import json,sys; d=json.load(sys.stdin); p=d.get("cwd") or (d.get("workspacePaths") or [""])[0]; print(p if isinstance(p,str) else "")' 2>/dev/null || true)
+  else
+    dir=$(printf '%s' "$json" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+    if [ -z "$dir" ]; then
+      dir=$(printf '%s' "$json" | sed -n 's/.*"workspacePaths"[[:space:]]*:[[:space:]]*\[[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+    fi
+  fi
+  printf '%s' "$dir"
+}
+
+[ -n "$harness" ] || finish_empty
+
+# Antigravity runs plugin hooks with PWD set to the plugin root and passes the
+# agent's workspace path in stdin JSON ("cwd" / "workspacePaths").
+target_dir="."
+if [ "$is_antigravity" -eq 1 ]; then
+  target_dir=$(extract_cwd "$hook_input")
+  [ -n "$target_dir" ] && [ -d "$target_dir" ] || finish_empty
+fi
+
+git_dir=$(git -C "$target_dir" rev-parse --path-format=absolute --git-dir 2>/dev/null) || finish_empty
+common_dir=$(git -C "$target_dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || finish_empty
 if [ "$git_dir" = "$common_dir" ]; then
   # Already in the main checkout. Bare repositories have no top level.
-  root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+  root=$(git -C "$target_dir" rev-parse --show-toplevel 2>/dev/null) || finish_empty
 else
   # A linked worktree. Trust the parent of the shared .git only when it really
   # is that checkout's .git; unusual layouts fall back to the bundled default.
   root=$(dirname "$common_dir")
-  [ "$root/.git" -ef "$common_dir" ] || exit 0
+  [ "$root/.git" -ef "$common_dir" ] || finish_empty
 fi
 file="$root/.toolbelt/routing/${harness}.md"
-[ -r "$file" ] || exit 0
+[ -r "$file" ] || finish_empty
 
-printf '<AGENT-ROUTING source="%s">\n%s\n</AGENT-ROUTING>\n' "$file" "$(cat "$file")"
+routing_block=$(printf '<AGENT-ROUTING source="%s">\n%s\n</AGENT-ROUTING>' "$file" "$(cat "$file")")
+if [ "$is_antigravity" -eq 1 ]; then
+  routing_escaped=$(escape_for_json "$routing_block")
+  printf '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "%s"\n      }\n    }\n  ]\n}\n' "$routing_escaped"
+else
+  printf '%s\n' "$routing_block"
+fi
 exit 0

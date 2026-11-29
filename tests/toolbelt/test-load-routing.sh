@@ -71,3 +71,21 @@ assert_equals "$(cd "$tmp/wt" && sh -c "$(sed -n 2p <<<"$commands")")" "$expecte
 
 # The bundled Claude routing names the Explore agent exactly once, to forbid it.
 assert_equals "$(grep -c "Explore" "$repo_root/skills/agent-routing/routing/claude.md")" "1" "the Claude routing file forbids the Explore agent once"
+
+# Antigravity runs hooks with PWD at the plugin root and passes workspace cwd on stdin.
+echo "agy main copy" > "$tmp/main/.toolbelt/routing/antigravity.md"
+agy_main_file=$(cd "$tmp/main" && pwd -P)/.toolbelt/routing/antigravity.md
+agy_expected=$(printf '<AGENT-ROUTING source="%s">\nagy main copy\n</AGENT-ROUTING>' "$agy_main_file")
+agy_json=$(printf '{"conversationId":"c-1","hookEventName":"SessionStart","cwd":"%s"}' "$tmp/wt" | PLUGIN_ROOT="$repo_root" "$loader" antigravity)
+agy_msg=$(printf '%s' "$agy_json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["injectSteps"][0]["systemMessage"]["systemMessage"])')
+assert_equals "$agy_msg" "$agy_expected" "Antigravity reads main checkout routing via stdin cwd even from plugin PWD"
+
+agy_ws_json=$(printf '{"conversationId":"c-2","hookEventName":"SessionStart","workspacePaths":["%s"]}' "$tmp/main" | PLUGIN_ROOT="$repo_root" "$loader" antigravity)
+agy_ws_msg=$(printf '%s' "$agy_ws_json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["injectSteps"][0]["systemMessage"]["systemMessage"])')
+assert_equals "$agy_ws_msg" "$agy_expected" "Antigravity falls back to workspacePaths[0] when cwd is absent"
+
+agy_empty=$(printf '{"conversationId":"c-3","hookEventName":"SessionStart","cwd":"%s"}' "$tmp/plain" | PLUGIN_ROOT="$repo_root" "$loader" antigravity)
+assert_equals "$agy_empty" "{}" "Antigravity returns {} when no routing file exists"
+
+agy_no_cwd=$(printf '{"conversationId":"c-4","hookEventName":"SessionStart"}' | (cd "$tmp/main" && PLUGIN_ROOT="$repo_root" "$loader" antigravity))
+assert_equals "$agy_no_cwd" "{}" "Antigravity returns {} instead of inspecting plugin PWD when cwd is missing"

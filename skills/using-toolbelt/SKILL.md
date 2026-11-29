@@ -26,7 +26,7 @@ A question, a file check, or a small request is still a task, so check for a rel
 
 ## Platform Adaptation
 
-In Codex, read `references/codex-tools.md`.
+Read `references/codex-tools.md` in Codex or `references/antigravity-tools.md` in Antigravity.
 
 ## Agent Routing
 

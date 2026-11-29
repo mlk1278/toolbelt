@@ -7,9 +7,9 @@ description: Use before any dispatch that needs a role resolved. Callers request
 
 ## The routing text
 
-A session-start hook injects `.toolbelt/routing/<harness>.md` from the project's main checkout inside an `<AGENT-ROUTING source="...">` block. When that block is absent, read the bundled `routing/claude.md` or `routing/codex.md` next to this file. Route every dispatch from that text.
+A session-start hook injects `.toolbelt/routing/<harness>.md` from the project's main checkout inside an `<AGENT-ROUTING source="...">` block. When that block is absent, read the bundled `routing/claude.md`, `routing/codex.md`, or `routing/antigravity.md` next to this file. Route every dispatch from that text.
 
-Map each model and effort to an agent you can launch, using a native subagent on your own harness and AGX for the other harness. Run `codex exec` or `claude -p` directly only when AGX is not installed. If you cannot launch the route the text names, stop and tell your human partner instead of substituting another model.
+Map each model and effort to an agent you can launch, using a native subagent on your own harness and AGX (or your host's cross-provider delegate tool) for another harness. Run `codex exec`, `claude -p`, or `agy -p` directly only when AGX is absent. If you cannot launch the route the text names, stop and tell your human partner instead of substituting another model.
 
 ## Roles
 
@@ -60,6 +60,6 @@ The override ends as soon as an other-harness route becomes reachable again.
 
 ## Setup
 
-Claude Code runs the hook from this plugin. Because Codex does not run plugin hooks, run `scripts/setup-codex-routing` from the toolbelt checkout once per machine, then rely on the hook when Codex starts next.
+Claude Code and Antigravity run the hook from this plugin. Because Codex does not run plugin hooks, run `scripts/setup-codex-routing` from the toolbelt checkout once per machine, then rely on the hook when Codex starts next.
 
 To write or change a project's routing file, your human partner runs `configure-routing` and describes the routing they want in their own words. It drafts the file and writes it only after they confirm. Only they can start it; never invoke it for them.

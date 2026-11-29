@@ -5,6 +5,7 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 
 python3 - "$repo_root" <<'PY'
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -29,12 +30,25 @@ expected = {
 # The implementer tier compacts at 300K so one long fix never re-reads a near-1M context on every call.
 extra_fields = {"opus-5-5-high": {"autoCompactWindow": "300000"}}
 
-agent_dir = root / "agents"
+# Keep Claude agents under .claude-plugin/agents/ so Antigravity does not ingest them from root agents/.
+root_agent_dir = root / "agents"
+if root_agent_dir.exists() and list(root_agent_dir.glob("*.md")):
+    raise SystemExit("not ok - root agents/ must not contain Claude agent definitions")
+
+agent_dir = root / ".claude-plugin" / "agents"
 actual_files = {path.stem for path in agent_dir.glob("*.md")} if agent_dir.exists() else set()
 if actual_files != set(expected):
     raise SystemExit(
         f"not ok - agent files\nexpected: {sorted(expected)}\nactual: {sorted(actual_files)}"
     )
+
+manifest = json.loads((root / ".claude-plugin" / "plugin.json").read_text())
+expected_manifest_agents = sorted(f"./.claude-plugin/agents/{name}.md" for name in expected)
+if manifest.get("agents") != expected_manifest_agents:
+    raise SystemExit(
+        f"not ok - .claude-plugin/plugin.json agents\nexpected: {expected_manifest_agents}\nactual: {manifest.get('agents')}"
+    )
+print("ok - .claude-plugin/plugin.json declares all Claude agents")
 
 for name, (description, model, effort) in expected.items():
     path = agent_dir / f"{name}.md"
@@ -80,10 +94,10 @@ scan_for_obsolete_models() {
 }
 
 scan_for_obsolete_models "obsolete operational models remain" \
-  "$repo_root/agents" \
-  "$repo_root/skills" \
   "$repo_root/.claude-plugin" \
-  "$repo_root/.codex-plugin"
+  "$repo_root/.codex-plugin" \
+  "$repo_root/.antigravity-plugin" \
+  "$repo_root/skills"
 echo "ok - obsolete operational models are absent"
 
 echo "PASS"

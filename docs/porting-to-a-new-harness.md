@@ -1,6 +1,6 @@
 # Porting Toolbelt to a New Harness
 
-Toolbelt ships for Claude Code and Codex. This is the contract a third harness has to satisfy. `skills/` is harness-agnostic and does not change for a port. A port adds the layer that puts `using-toolbelt` in front of the model every session and maps the skills' actions to the harness's tool names. When this document and the code disagree, the code wins; fix the document.
+Toolbelt ships for Claude Code, Codex, and Antigravity. This is the contract another harness has to satisfy. `skills/` is harness-agnostic and does not change for a port. A port adds the layer that puts `using-toolbelt` in front of the model every session and maps the skills' actions to the harness's tool names. When this document and the code disagree, the code wins; fix the document.
 
 ## Requirements
 
@@ -17,8 +17,14 @@ The harness also needs file read, write, and edit, shell commands, and a way to 
 
 1. Derives the plugin root from its own path.
 2. Reads `skills/using-toolbelt/SKILL.md` verbatim, frontmatter included.
-3. Wraps it in `<TOOLBELT>`, with "You have a toolbelt." and a preamble saying all other skills load through the `Skill` tool.
-4. JSON-escapes the result and prints exactly one shape, branching on `CLAUDE_PLUGIN_ROOT`.
+3. Wraps it in `<TOOLBELT>`, with "You have a toolbelt." and a preamble saying how to load all other skills (the `Skill` tool on Claude Code/Codex, or the file-read tool on Antigravity).
+4. JSON-escapes the result and prints exactly one shape, branching on Antigravity (`PLUGIN_ROOT` or `conversationId` in stdin) first, then `CLAUDE_PLUGIN_ROOT`, then the SDK default.
+
+Antigravity (`PLUGIN_ROOT` set or `conversationId` on stdin; registered via root `hooks.json`):
+
+```json
+{ "injectSteps": [{ "systemMessage": { "systemMessage": "…" } }] }
+```
 
 Claude Code (`CLAUDE_PLUGIN_ROOT` set):
 
@@ -32,7 +38,7 @@ Everything else:
 { "additionalContext": "…" }
 ```
 
-Emitting both double-injects on Claude Code, and the wrong one injects nothing. `tests/hooks/test-session-start.sh` asserts both shapes. A new harness matches one shape or gets a third branch, ordered before the Claude Code branch if it also sets `CLAUDE_PLUGIN_ROOT`.
+Emitting multiple shapes double-injects on Claude Code, and the wrong one injects nothing. `tests/hooks/test-session-start.sh` asserts all three shapes. A new harness matches one shape or gets a fourth branch, ordered before the Claude Code branch if it also sets `CLAUDE_PLUGIN_ROOT`.
 
 **Compaction.** `hooks/hooks.json` registers `SessionStart` with matcher `startup|clear|compact`, so the bootstrap returns after compaction. A harness without a compaction event re-injects on whatever follows summarization, or injects per turn with a guard that checks for the `TOOLBELT` marker. Inject a message as a user message, not a system message.
 

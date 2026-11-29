@@ -90,8 +90,8 @@ if (shape === "nested") {
   }
   context = hookOutput.additionalContext;
 } else if (shape === "sdk") {
-  if (hasOwn(payload, "hookSpecificOutput")) {
-    fail("sdk output included hookSpecificOutput");
+  if (hasOwn(payload, "hookSpecificOutput") || hasOwn(payload, "injectSteps")) {
+    fail("sdk output included harness-specific wrapper");
   }
   if (!hasOwn(payload, "additionalContext")) {
     fail("sdk output missing additionalContext");
@@ -100,6 +100,18 @@ if (shape === "nested") {
     fail("sdk output included additional_context");
   }
   context = payload.additionalContext;
+} else if (shape === "antigravity") {
+  if (hasOwn(payload, "hookSpecificOutput") || hasOwn(payload, "additionalContext") || hasOwn(payload, "additional_context")) {
+    fail("antigravity output included non-antigravity fields");
+  }
+  if (!Array.isArray(payload.injectSteps) || payload.injectSteps.length !== 1) {
+    fail("antigravity output missing single injectSteps entry");
+  }
+  const step = payload.injectSteps[0];
+  if (!step || typeof step !== "object" || !step.systemMessage || typeof step.systemMessage.systemMessage !== "string") {
+    fail("antigravity injectSteps[0] missing nested systemMessage.systemMessage");
+  }
+  context = step.systemMessage.systemMessage;
 } else {
   fail(`unknown expected shape: ${shape}`);
 }
@@ -160,6 +172,46 @@ assert_command_output \
     "" \
     "$codex_home" \
     bash "$HOOK_UNDER_TEST"
+
+agy_home="$(make_home antigravity)"
+assert_command_output \
+    "Antigravity emits injectSteps systemMessage with file-read skill instruction" \
+    "antigravity" \
+    "file-read tool" \
+    "use the 'Skill' tool" \
+    "$agy_home" \
+    PLUGIN_ROOT="$REPO_ROOT" \
+    bash "$HOOK_UNDER_TEST"
+
+agy_precedence_home="$(make_home antigravity-precedence)"
+assert_command_output \
+    "Antigravity PLUGIN_ROOT takes precedence over inherited CLAUDE_PLUGIN_ROOT" \
+    "antigravity" \
+    "## The Rule" \
+    "use the 'Skill' tool" \
+    "$agy_precedence_home" \
+    PLUGIN_ROOT="$REPO_ROOT" \
+    CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
+    bash "$HOOK_UNDER_TEST"
+
+agy_stdin_home="$(make_home antigravity-stdin)"
+assert_command_output \
+    "Antigravity camelCase stdin triggers injectSteps even without PLUGIN_ROOT" \
+    "antigravity" \
+    "## The Rule" \
+    "use the 'Skill' tool" \
+    "$agy_stdin_home" \
+    bash -c 'printf "%s" "{\"conversationId\":\"conv-1\",\"hookEventName\":\"SessionStart\",\"cwd\":\"/tmp\"}" | bash "$0"' "$HOOK_UNDER_TEST"
+
+agy_wrapper_home="$(make_home antigravity-wrapper)"
+assert_command_output \
+    "run-hook.cmd wrapper dispatches to session-start in Antigravity mode" \
+    "antigravity" \
+    "## The Rule" \
+    "use the 'Skill' tool" \
+    "$agy_wrapper_home" \
+    PLUGIN_ROOT="$REPO_ROOT" \
+    bash "$WRAPPER_UNDER_TEST" session-start
 
 compact_home="$(make_home compact)"
 assert_command_output \

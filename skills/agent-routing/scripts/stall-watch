@@ -4,7 +4,8 @@
 # Usage: stall-watch [--once] [--every SECONDS] --minutes N TRANSCRIPT... [--minutes M TRANSCRIPT...]
 #
 # TRANSCRIPT is a file path, or an agent or session id looked up as a Claude Code
-# subagent or session transcript, or a Codex (and AGX) rollout. Each --minutes
+# subagent or session transcript, a Codex (and AGX) rollout, or an Antigravity
+# conversation transcript. Each --minutes
 # applies to the transcripts after it, so a PR monitor waiting on CI can get a
 # longer limit. Prints one "STALLED <path> idle <m>m (limit <n>m)" line per
 # transcript at or past its limit and exits 0 as soon as one is; --once checks a
@@ -18,16 +19,20 @@ usage() {
 
 claude_dir=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 codex_dir=${CODEX_HOME:-$HOME/.codex}
+antigravity_dir=${ANTIGRAVITY_HOME:-$HOME/.gemini}
 
 resolve() {
   if [ -f "$1" ]; then
     echo "$1"
     return
   fi
-  local found
+  local found agy_root
   found=$({
     [ -d "$claude_dir/projects" ] && find "$claude_dir/projects" \( -name "agent-$1.jsonl" -o -name "$1.jsonl" \) 2>/dev/null
     [ -d "$codex_dir/sessions" ] && find "$codex_dir/sessions" -name "rollout-*$1.jsonl" 2>/dev/null
+    for agy_root in "$antigravity_dir/antigravity" "$antigravity_dir/antigravity-cli" "$antigravity_dir/antigravity-ide"; do
+      [ -f "$agy_root/brain/$1/.system_generated/logs/transcript.jsonl" ] && echo "$agy_root/brain/$1/.system_generated/logs/transcript.jsonl"
+    done
   } | head -n 1)
   [ -n "$found" ] || { echo "stall-watch: no transcript found for $1" >&2; exit 2; }
   echo "$found"

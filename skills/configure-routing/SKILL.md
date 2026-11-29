@@ -10,9 +10,9 @@ Your human partner started this skill themselves, by name. They will tell you, i
 
 ## Where the file goes
 
-Sessions run from Claude Code read `.toolbelt/routing/claude.md`. Sessions run from Codex read `.toolbelt/routing/codex.md`. Both are read from the project's main checkout, so one file reaches every worktree — and a copy written inside a worktree is never read. Write to the main checkout. If you are in a worktree and unsure which checkout is the main one, it is the first entry in `git worktree list`.
+Sessions run from Claude Code read `.toolbelt/routing/claude.md`, Codex reads `.toolbelt/routing/codex.md`, and Antigravity reads `.toolbelt/routing/antigravity.md`. All three read from the project's main checkout, so one file reaches every worktree — and a copy written inside a worktree is never read. Write to the main checkout. If you are in a worktree and unsure which checkout is the main one, it is the first entry in `git worktree list`.
 
-If their description does not say which harness the file is for, ask: Claude Code, Codex, or both.
+If their description does not say which harness the file is for, ask: Claude Code, Codex, Antigravity, or more than one.
 
 ## The jobs
 
@@ -28,7 +28,7 @@ The file has one line for each of these jobs, spelled exactly this way:
 
 Each line says which model does the job, at what effort, and which model to use when the first one is unavailable. One line can hold conditions: reviewer, for example, may name one model for code review and another for UX review, or a different model depending on who wrote the work. Any extra detail your human partner gives for a job goes on that job's line, in their words where you can keep them.
 
-The bundled defaults show the shape of a line. They are `routing/claude.md` and `routing/codex.md` in the agent-routing skill, beside this one. Read the default for the harness you are writing before you draft. It is the starting point for a new file, and where a left-out job's line comes from when the project has no file yet.
+The bundled defaults show the shape of a line. They are `routing/claude.md`, `routing/codex.md`, and `routing/antigravity.md` in the agent-routing skill, beside this one. Read the default for the harness you are writing before you draft. It is the starting point for a new file, and where a left-out job's line comes from when the project has no file yet.
 
 ## What to do
 

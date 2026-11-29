@@ -2,7 +2,7 @@
 
 A software development methodology for coding agents, built from composable skills plus a bootstrap that makes sure the agent actually uses them.
 
-Short skills written for current models, two harnesses, and a delivery pipeline that carries work from an idea through a merged PR. It installs globally and assumes nothing about the project it lands in.
+Short skills written for current models, three harnesses, and a delivery pipeline that carries work from an idea through a merged PR. It installs globally and assumes nothing about the project it lands in.
 
 ## How it works
 
@@ -42,13 +42,27 @@ multi_agent = true
 
 Codex does not run hooks shipped inside plugins, so project agent routing needs one more step. From a clone of this repository, run `scripts/setup-codex-routing` once per machine, then trust the new SessionStart hook when Codex next starts. Without it, Codex sessions use the bundled routing defaults.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/mlk1278/toolbelt
+```
+
+Or install directly from a local checkout:
+
+```bash
+agy plugin install /path/to/toolbelt
+```
+
+Antigravity reads `.antigravity-plugin/plugin.json` and runs the root `hooks.json` `SessionStart` hooks natively (`using-toolbelt` bootstrap plus `.toolbelt/routing/antigravity.md` routing injection), with no separate setup step. Start a fresh session afterward.
+
 ## Per-project configuration
 
 Nothing is required. Each is optional and read only when present:
 
 | File | Purpose |
 |---|---|
-| `.toolbelt/routing/<harness>.md` | Plain-English agent routing per orchestrating harness (`claude.md`, `codex.md`), read from the main checkout |
+| `.toolbelt/routing/<harness>.md` | Plain-English agent routing per orchestrating harness (`claude.md`, `codex.md`, `antigravity.md`), read from the main checkout |
 | `.toolbelt/pr-policy.md` | Which review providers to await, complexity lanes, timeouts |
 | `.toolbelt/worktree-policy.md` | Port ranges, sidecar containers, and per-worktree resources so parallel worktrees don't collide |
 | `.toolbelt/ux-capture.json` | How `ux-review`'s capture tool starts the app, signs in, styles captures, and which writes and setup calls it allows |

@@ -2,7 +2,7 @@
 
 A personal agent-skills framework. It began as a fork of [Superpowers](https://github.com/obra/superpowers) — see the Credit section in the README — and has diverged enough to stand on its own. There is no upstream to merge back to.
 
-Installed globally for Claude Code and Codex, and used across every project. That constraint shapes most of what follows.
+Installed globally for Claude Code, Codex, and Antigravity, and used across every project. That constraint shapes most of what follows.
 
 ## How it works
 
@@ -10,7 +10,7 @@ Installed globally for Claude Code and Codex, and used across every project. Tha
 
 `hooks/session-start` injects `using-toolbelt` at session start and after compaction. That bootstrap is what makes skills auto-trigger; without it the skills sit on disk and never load.
 
-Two harnesses: Claude Code and Codex. The rest were removed. `docs/porting-to-a-new-harness.md` describes the hook contract a third harness would have to satisfy.
+Three harnesses: Claude Code, Codex, and Antigravity. `docs/porting-to-a-new-harness.md` describes the hook contract a fourth harness would have to satisfy.
 
 ## Working on skills
 
@@ -45,9 +45,9 @@ Clean session, send exactly:
 
 > Let's make a react todo list
 
-`brainstorming` must auto-trigger before any code is written. If it doesn't, the bootstrap isn't loading and nothing else about the change matters. Run it in both harnesses after touching `hooks/`, the plugin manifests, or `using-toolbelt`.
+`brainstorming` must auto-trigger before any code is written. If it doesn't, the bootstrap isn't loading and nothing else about the change matters. Run it in every affected harness after touching `hooks/`, `hooks.json`, the plugin manifests, or `using-toolbelt`.
 
-**Both harnesses install from a copy, not from this checkout.** `~/.claude/plugins/cache/toolbelt-dev/toolbelt/<version>/` and `~/.codex/plugins/cache/toolbelt-dev/toolbelt/<version>/` are independent copies made at install time. Editing a file here changes nothing in a live session, and the acceptance test above will silently test the old copy. Refresh before trusting any result:
+**All harnesses install from a copy, not from this checkout.** `~/.claude/plugins/cache/toolbelt-dev/toolbelt/<version>/`, `~/.codex/plugins/cache/toolbelt-dev/toolbelt/<version>/`, and `~/.gemini/config/plugins/toolbelt/` are independent copies made at install time. Editing a file here changes nothing in a live session, and the acceptance test above will silently test the old copy. Refresh before trusting any result:
 
 ```bash
 # Claude Code — install is a no-op at an unchanged version, so uninstall first
@@ -57,6 +57,9 @@ claude plugin install toolbelt@toolbelt-dev --scope user
 
 # Codex — add overwrites the cache in place
 codex plugin marketplace upgrade && codex plugin add toolbelt@toolbelt-dev
+
+# Antigravity — reinstall from this checkout (or GitHub URL)
+agy plugin uninstall toolbelt && agy plugin install .
 ```
 
 The uninstall step is not optional: `claude plugin install` reports "already installed" and leaves the stale copy untouched when the version string hasn't changed, which is every edit between releases. Verify with `grep` against the cache before trusting a test result.
