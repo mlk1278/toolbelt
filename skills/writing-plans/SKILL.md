@@ -23,10 +23,11 @@ Stop exploring once you can fill in every task's `Reuses:` without guessing.
 
 ## Shape
 
-- Each PR boundary is an outcome a reviewer can judge on its own. Its verification must pass without later boundaries. Every task belongs to exactly one boundary.
-- Aim for three to nine tasks and 1,000–4,000 changed lines per PR. Above 3,000 lines, explain why it stays one PR. A one-task PR is fine when it is not tiny. Merge a boundary under about 100 changed lines into a neighboring boundary unless it needs its own release order, `Risk`, or revert.
-- Independent boundaries list disjoint files. A dependent boundary names one predecessor in `Depends on`.
-- Set `Risk` to `high` for money, security, tenancy, migrations, or shared contracts. Set it to `none` for a sweep, codemod, or CI config. Set it to `medium` otherwise. A `none` boundary skips the local review.
+- Each PR boundary is one reviewable outcome whose verification passes without later boundaries. Every task belongs to one boundary.
+- Aim for three to nine tasks and 1,000–4,000 changed lines (explain why above 3,000). A non-tiny one-task PR is fine; merge boundaries under ~100 lines into a neighbor unless they need separate release order, `Risk`, or revert.
+- Independent boundaries touch disjoint files; a dependent boundary names one predecessor in `Depends on`. For a small shared file, assign its edit to one PR and verify the other passes without it; if both need it, record the dependency.
+- Defer UI with no entry point yet to the PR that wires it up, keeping groundwork backend-only. Whenever a boundary builds UI, state how implementer and UX reviewer reach and inspect it; never build UI in a void.
+- Set `Risk` to `high` (money, security, tenancy, migrations, shared contracts), `none` (sweeps, codemods, CI config — skips local review), or `medium` otherwise.
 
 ## Detail
 
@@ -136,7 +137,7 @@ The PR Boundaries table uses these exact columns: `| PR | Outcome | Tasks | Depe
 
 1. Run `bash scripts/plan-check PLAN` and fix everything it reports.
 2. Check the plan against the spec. Every requirement needs a task, and names must agree across tasks.
-3. Route one `reviewer` with specialty `plan` through agent-routing on a harness other than yours, and give it the plan and spec paths. It checks spec coverage, whether any contract leaves a product decision to the implementer, the PR boundaries and their `Risk`, and the answers in `## Risks`. Ask it to challenge each `Reuses:`, every `none`, and any missing or vague `Layout:`, and to look for rebuilt code that already exists.
+3. Route one `reviewer` with specialty `plan` on another harness with the plan and spec paths. It checks spec coverage, product decisions left to the implementer, PR boundaries and `Risk`, and `## Risks`. Ask it to challenge each `Reuses:`, every `none`, missing or vague `Layout:`, UI with no reachable entry point, artificial serial `Depends on` chains, and rebuilt existing code.
 4. Fix small gaps. Take any change of approach back to your human partner.
 
 ## Handoff

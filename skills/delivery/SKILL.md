@@ -20,7 +20,7 @@ Read the plan, this skill, [branch-lifecycle.md](branch-lifecycle.md), agent-rou
 
 ## Per boundary
 
-You can run up to three implementers at once on independent boundaries with disjoint files, unless the worktree policy sets a lower limit. Start a dependent boundary once its predecessor's PR is recorded in the ledger.
+You can run up to three implementers at once on independent boundaries with disjoint files, unless the worktree policy sets a lower limit. Start and publish small independent boundaries first where practical so larger shared-file boundaries take fewer mid-review rebases. Start a dependent boundary once its predecessor's PR is recorded in the ledger.
 
 1. **Worktree.** Branch from the base branch, or from the predecessor's head while its PR is open. Create the worktree with using-git-worktrees on branch `<plan-slug>/pr-<N>`, and record the fork SHA. If a boundary follows interactive-design, keep the prototype branch, worktree, and baseline, and use the commit before the prototype commits as its review BASE.
 2. **Dispatch.** Run `bash scripts/dispatch-prompt implementer --plan PLAN --boundary N --worktree DIR`. Dispatch one implementer with "Read <printed path> and follow it", and record its agent id.

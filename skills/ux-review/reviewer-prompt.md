@@ -42,7 +42,7 @@ As a career front-end designer who would put their name on it: Does it look plan
 
 ## Findings
 
-Report every defect you found, including small ones, ranked by what they cost the user, with one finding per cause. Finding none is a valid answer. Each finding names a severity, the image and region, the state and width, what you see, the consequence for the user, and what a fix has to achieve, along with the component file when known. A blocker or a should is a defect a user would hit or see. A nit is a preference the design reference does not back, and never blocks.
+Report every genuine defect ranked by user cost, one finding per cause. Returning clean is valid; do not invent findings. Name severity, image, region, state, width, observation, user impact, fix goal, and component file when known. Reserve `blocker` and `should` for real user traps or clear criteria/design-reference breaks; keep minor polish and unbacked preferences as non-blocking `nit`s and never escalate nits to force another round.
 
 Every statement about what a screen shows must match your inventory. Describe sizes and positions relative to their neighbors rather than in pixels. Use the supplied interaction results and measurements for behavior, contrast ratios, and tap sizes, because screenshots alone do not establish them. Mark a claim not evidenced when the evidence it needs is absent; missing evidence can block a criterion. Component imports belong to code review.
 

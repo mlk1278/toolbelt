@@ -17,14 +17,14 @@ For an unpublished branch, run finishing-a-development-branch on the pull-reques
 
 ## Each round
 
-1. Check PR state with `bash scripts/pr-state <PR>`, or the policy's command. Exit code 2 or 3 means the state is unknown, never clean. Resolve any merge conflict first, because a conflicting PR does not schedule CI.
-2. Evidence belongs to one head. Request each policy provider once per head: when the PR opens, and after every push, fix, or rebase. A docs-only push, as defined in Step 1 of finishing-a-development-branch, carries completed provider reviews forward.
-3. A provider has completed once its review covers the current head. If a provider passes the policy timeout, which defaults to 20 minutes, or fails, skips, or rate-limits, it drops out for that head. Record the fallback in the PR body.
-4. Read a failing check's log before rerunning it, and rerun it only when the cause is outside the PR.
-5. Once every awaited provider has completed, fix every real finding along with its siblings, following toolbelt:receiving-code-review, and run only the tests that cover the fix. Push the fixes as one batch, and rebut any remaining comments on their threads with code evidence. The providers' next round is the re-review.
-6. After two provider rounds, move a finding to a `## Follow-ups` list in the PR body and resolve its thread when the provider rates it below its top two severities and it touches no data, security, or money. Skip this when the policy forbids it.
-7. A finding that would change the design, or a PR that has diverged from its plan, blocks that PR. Record the reason in the ledger and keep carrying the other PRs.
-8. When nothing is actionable, make one wait call: the policy's wait command, or a 180-second wait. Waiting on a provider or CI is not a reason to return; wait again in the same turn. Give every shell command, including waits, a timeout of at most 10 minutes.
+1. Check PR state via `bash scripts/pr-state <PR>` or policy command (exit 2 or 3 means unknown, never clean). Resolve conflicts first so CI schedules. Sync before final verification and publication; on an open PR, avoid mid-review syncs except on conflict or when policy requires.
+2. Request each policy provider once per head (on open and every push, fix, or rebase). A docs-only push per finishing-a-development-branch carries completed reviews forward.
+3. A provider completes once its review covers the current head; on timeout (default 20 minutes), failure, skip, or rate-limit, drop it for that head and note the fallback in the PR body.
+4. Read a failing check's log before rerunning it; rerun only when the cause is outside the PR.
+5. Once awaited providers finish, fix real findings and siblings per toolbelt:receiving-code-review. Never rebut a confirmed bug in this PR's new capability because no UI or caller exposes it yet; fix it in place (or block and escalate on a design change) rather than spawning a follow-up PR. Rebut with evidence when the claimed bug cannot occur even via the intended entry point. Before pushing fixes, run the project's checks for the fix and affected callers, including startup tests when wiring changes. Batch fixes into one push and rebut remaining threads with code evidence.
+6. After two provider rounds, move non-top-two findings touching no data, security, money, or step 5 bugs to `## Follow-ups` in the PR body and resolve them, unless policy forbids it.
+7. A finding that changes the design, or a PR that diverged from its plan, blocks that PR; record why in the ledger and continue the rest.
+8. When nothing is actionable, run one wait call (policy wait command or 180 seconds) and wait again in the same turn rather than returning. Give every shell command, including waits, a timeout of at most 10 minutes.
 
 ## Chains
 
