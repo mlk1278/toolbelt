@@ -2,6 +2,15 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.16.1 (2026-12-01)
+
+Tightens planning, UX review, delivery ordering, and PR monitoring based on multi-PR delivery friction.
+
+- **Defer unwired UI and prevent blind UI builds (`writing-plans`).** Plans defer UI with no entry point yet to the PR that wires it up, state how implementers and UX reviewers reach and inspect any UI a boundary builds, and resolve small shared-file edits by assigning them to one PR rather than artificially serializing independent work.
+- **Group UX reviews and curb nitpick loops (`ux-review`, `reviewer-prompt`).** Related changed pieces on the same page or flow go to one UX reviewer (typically one or two per PR rather than one per card or dialog), and `blocker`/`should` are reserved for genuine user traps or criteria/design-reference breaks.
+- **Publish small independent boundaries first (`delivery`).** Reduces mid-review rebases on larger shared-file boundaries.
+- **Fix bugs in the PR's own new capability in place and cut sync/CI churn (`pr-monitor`).** Never rebut a confirmed bug in the PR's own new capability merely because no UI or caller exposes it yet (and exclude it from two-round deferral); avoid repeated mid-review syncs on open PRs; run project checks for the fix, affected callers, and startup tests when wiring changes before pushing fixes.
+
 ## v10.16.0 (2026-11-29)
 
 Native Antigravity plugin support for Gemini models, without leaking Claude Code agent definitions into Antigravity installs.
