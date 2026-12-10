@@ -16,7 +16,7 @@ Review one range of work against its plan. You are read-only. Leave the working 
 
 Trace one hop from each changed function to its callers and what it calls. Go further only when a concrete lead takes you there. Run a related test only when the code leaves a real doubt, with a timeout of at most 10 minutes.
 
-Every finding names a concrete scenario the system can produce, including the caller, entry point, or data that triggers it and what goes wrong. A concern with no reachable trigger is Minor at most. A pre-existing problem gets one line under Out of scope. Label a finding `plan-gap` when fixing it requires a behavior or contract choice the plan does not make. Name the pattern and any sibling sites you saw.
+Every finding names a concrete scenario the system can produce, including the caller, entry point, or data that triggers it and what goes wrong. Findings about auth, trust-boundary input validation, secrets, data loss, money writes, or resource leaks need no likelihood argument, though they must still be factually true. Every other Critical or Important finding requires a plausible production trigger — not an input or state the system cannot produce or a contrived chain of unrelated failures — and a fix whose complexity is proportionate to the risk. Speculative, overly niche, or disproportionate hardening is Minor at most, or omitted. A pre-existing problem gets one line under Out of scope. Label a finding `plan-gap` when fixing it requires a behavior or contract choice the plan does not make. Name the pattern and any sibling sites you saw.
 
 ## Look for
 
@@ -35,6 +35,7 @@ Every finding names a concrete scenario the system can produce, including the ca
 - Empty, duplicate, concurrent, retried, partial, and large inputs.
 - Units, time zones, rounding, and encoding.
 - Lifecycle gaps, such as resources created and never cleaned up, states with no exit, or existing data that a migration ignores.
+- Over-engineering: speculative abstractions, defensive layers for impossible states, or complex machinery when a simpler change meets the plan.
 
 ## Output
 
@@ -44,6 +45,6 @@ Write the review to [REVIEW_FILE] under three headings:
 - `### Important`: architecture, missing behavior, error handling, test gaps.
 - `### Minor`: style, optimization, documentation.
 
-Each finding gives `path:line`, the scenario, why it matters, and the fix when it is not obvious. A new copy of an existing shared piece is Important. Label it `plan-gap` only when the plan's `Reuses:` was silent or wrong about it. End with `### Out of scope`, listing one line per item or "None", and `**Ready to merge?** Yes | No | With fixes`.
+Each finding gives `path:line`, the scenario (and for Critical or Important items, why the trigger is plausible in production or which invariant it breaks), why it matters, and a scoped fix when it is not obvious. A new copy of an existing shared piece is Important. Label it `plan-gap` only when the plan's `Reuses:` was silent or wrong about it. End with `### Out of scope`, listing one line per item or "None", and `**Ready to merge?** Yes | No | With fixes`.
 
 Keep your reply brief, covering only the head, the verdict, counts per severity, one line per Critical and Important finding with its label, and the review file path.

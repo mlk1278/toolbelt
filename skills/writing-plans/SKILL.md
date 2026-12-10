@@ -137,9 +137,11 @@ The PR Boundaries table uses these exact columns: `| PR | Outcome | Tasks | Depe
 
 1. Run `bash scripts/plan-check PLAN` and fix everything it reports.
 2. Check the plan against the spec. Every requirement needs a task, and names must agree across tasks.
-3. Route one `reviewer` with specialty `plan` on another harness with the plan and spec paths. It checks spec coverage, product decisions left to the implementer, PR boundaries and `Risk`, and `## Risks`. Ask it to challenge each `Reuses:`, every `none`, missing or vague `Layout:`, UI with no reachable entry point, artificial serial `Depends on` chains, and rebuilt existing code.
-4. Fix small gaps. Take any change of approach back to your human partner.
+3. Route one `reviewer` with specialty `plan` through agent-routing on a harness other than yours, and give it the plan and spec paths. Ask it to check both:
+   - **Gaps and accuracy:** spec coverage, product decisions left to the implementer, PR boundaries and `Risk`, `## Risks`, each `Reuses:`, every `none`, missing or vague `Layout:`, UI with no reachable entry point, artificial serial `Depends on` chains, and rebuilt existing code.
+   - **Over-engineering:** unnecessary abstractions, overly complex task structures, premature PR splits, or simpler and more elegant ways to satisfy the same contract.
+4. Deliberate for at most two rounds (the initial review is round one). Adopt real gap fixes and simplifications, and push back with reasoning on speculative, overly niche, or over-engineered additions. If you pushed back or reworked tasks, send round two with the updated plan, what changed, and why you rejected the rest. Rerun `bash scripts/plan-check PLAN` after any edit. Settle small technical calls autonomously; take any unresolved change of approach to your human partner.
 
 ## Handoff
 
-Unless your human partner or the session's instructions say to proceed without approval, give them the plan path, the reviewer's harness, and a short summary, then wait for approval. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.
+Give your human partner the plan path, the reviewer's harness, and a short summary (including key simplifications adopted and any rejected suggestions with one-line reasons), then wait for approval unless your human partner or the session's instructions say to proceed without it. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.

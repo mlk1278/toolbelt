@@ -41,7 +41,7 @@ You can run up to three implementers at once on independent boundaries with disj
 - Otherwise, rebase an unpublished dependent boundary per [branch-lifecycle.md](branch-lifecycle.md). Run `bash scripts/review-package --plan PLAN BASE HEAD`, where BASE is the fork SHA or the new parent head after a rebase.
 - Run `bash scripts/dispatch-prompt reviewer --plan PLAN --boundary N --package FILE`. Dispatch the routed reviewer at the effort set by the row's `Risk` with "Read <printed path> and follow it."
 - If a diff changes more than 2,000 lines, or crosses areas one reader cannot hold at once, split it across up to three reviewers by path slice (`review-package ... -- <paths>` and `dispatch-prompt reviewer ... --slice "<paths>"`). Run them in parallel and merge their findings.
-- Send every Critical and Important finding to the same implementer in one dispatch, and copy any capture folder its reply names into `<workspace>/boundary-N-ux/`. Run no local re-review, because the review providers' next round is the re-check. Take any `plan-gap` finding to your human partner.
+- Send Critical and Important findings to the same implementer in one dispatch, and copy any capture folder its reply names into `<workspace>/boundary-N-ux/`. Verify any `REBUTTED` or `DISREGARDED` Critical finding against the diff yourself and send it back only if the rejection does not hold; accept other rejected findings autonomously without pausing for your human partner. Log every rejected finding in the ledger. Run no local re-review, because the review providers' next round is the re-check. Take any `plan-gap` finding to your human partner.
 - Record `Review: clean|fixed|skipped at <SHA>` in the ledger.
 
 ## Publish
@@ -50,8 +50,8 @@ Hand the boundary to toolbelt:pr-monitor with the worktree, the target base, whi
 
 ## On return
 
-- **Merged.** Confirm that the PR is `MERGED` on the remote, reconcile the issue tracker if the plan links one, and clean up per [branch-lifecycle.md](branch-lifecycle.md).
-- **Blocked.** Take the blocker to your human partner, and continue whatever it does not block.
+- **Merged.** Confirm that the PR is `MERGED` on the remote, log any rejected review findings the monitor returned in the ledger, reconcile the issue tracker if the plan links one, and clean up per [branch-lifecycle.md](branch-lifecycle.md).
+- **Blocked.** Log any rejected review findings the monitor returned in the ledger, take the blocker to your human partner, and continue whatever it does not block.
 
 You are done only when every boundary is merged and cleaned up, or blocked with your human partner informed. Waiting on a monitor is not done.
 
@@ -59,7 +59,7 @@ You are done only when every boundary is merged and cleaned up, or blocked with 
 
 Append entries with `bash scripts/ledger-append LEDGER "line"` at gates only: a dispatch or reply, a ruling, a review verdict, a rebase, a PR opened or merged, or a blocker raised or cleared. Point one line at each saved report.
 
-Before the final cleanup, append an `## Inefficiencies` section to the ledger with a plain append rather than `ledger-append`, which takes one line. List every wait, repeat, or stop the run did not need, and include that list in your closing message. Your closing message also lists each `boundary-N-ux/` folder with the commit head of its latest capture, and names any screen a later fix changed without a new capture so your human partner can inspect the screens before accepting them.
+Before the final cleanup, append an `## Inefficiencies` section to the ledger with a plain append rather than `ledger-append`, which takes one line. List every wait, repeat, or stop the run did not need, and include that list in your closing message. Your closing message also lists each `boundary-N-ux/` folder with the commit head of its latest capture, names any screen a later fix changed without a new capture so your human partner can inspect the screens before accepting them, and includes a **Rejected review findings** list covering every `REBUTTED` and `DISREGARDED` finding from local reviews and `pr-monitor` returns (boundary or PR plus one-line reason, or `none`).
 
 ## Recovery
 

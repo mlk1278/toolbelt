@@ -43,7 +43,8 @@ Keep your reply brief, covering only:
 
 ## Fix dispatches
 
-A later message may send you review findings. A finding about one site is a finding about the pattern, so search for the same defect elsewhere. When a fix changes what a screen shows, capture that screen again into a new folder after committing the fix, and name that folder. Fix every sibling inside this PR's outcome in the same push. List siblings outside this PR's outcome with their location, and never widen the PR to fix them. Reply with one line per finding:
+A later message may send you review findings. For code-review findings (not UX findings or human-partner rulings), apply toolbelt:receiving-code-review: reject factually wrong, implausible, or over-engineered findings autonomously without pausing. A finding about one site is a finding about the pattern, so search for the same defect elsewhere. When a fix changes what a screen shows, capture that screen again into a new folder after committing the fix, and name that folder. Fix every sibling inside this PR's outcome in the same push. List siblings outside this PR's outcome with their location, and never widen the PR to fix them. Reply with one line per finding:
 
 - `fixed <sha>; siblings: <sites fixed | none (<search run>)>`
-- `REBUTTED: <evidence>`
+- `REBUTTED: <code or test evidence>`
+- `DISREGARDED: <why implausible, overly niche, or over-engineered>`

@@ -7,7 +7,7 @@ description: Use before any dispatch that needs a role resolved. Callers request
 
 ## The routing text
 
-A session-start hook injects `.toolbelt/routing/<harness>.md` from the project's main checkout inside an `<AGENT-ROUTING source="...">` block. When that block is absent, read the bundled `routing/claude.md`, `routing/codex.md`, or `routing/antigravity.md` next to this file. Route every dispatch from that text.
+A session-start hook injects `.toolbelt/routing/<harness>.md` from the project's main checkout inside an `<AGENT-ROUTING source="...">` block. When that block is absent, read the bundled `routing/claude.md`, `routing/codex.md`, or `routing/antigravity.md` next to this file. Route every dispatch from that text. Apply routing only when dispatching a subagent; never delegate direct work you were asked to do yourself just to match a specialty model.
 
 Map each model and effort to an agent you can launch, using a native subagent on your own harness and AGX (or your host's cross-provider delegate tool) for another harness. Run `codex exec`, `claude -p`, or `agy -p` directly only when AGX is absent. If you cannot launch the route the text names, stop and tell your human partner instead of substituting another model.
 
@@ -42,6 +42,13 @@ Every prompt you dispatch must tell the agent to give every shell command a time
 ## Reviewer independence
 
 A reviewer runs on a different harness from the implementer's. If the routing text would put a review on the implementer's harness, stop and tell your human partner.
+
+## Review stance
+
+Apply this framing to `code`, `spec`, and `plan` reviews (leave `ux`, `gate`, and `actor` reviews unchanged):
+
+- **Code reviews:** When dispatching a code review without `code-reviewer.md`, tell the reviewer that Critical or Important findings outside core invariants (auth, trust-boundary input, secrets, data loss, money writes, resource leaks) need a plausible production trigger and a proportionate fix. Receiving agents follow `toolbelt:receiving-code-review` and report rejected findings in their closing summary.
+- **Spec and plan reviews:** Ask the reviewer for both gaps and over-engineering (simpler, more maintainable designs), and have the author deliberate for at most two rounds (the initial review is round one).
 
 ## Precedence
 
