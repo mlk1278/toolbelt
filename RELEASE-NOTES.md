@@ -2,6 +2,15 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.17.0 (2026-12-09)
+
+Calibrated code reviews against over-engineering on both ends, added two-round spec and plan deliberation, and updated bundled harness routing defaults.
+
+- **Proportionality bar on code reviewers.** `requesting-code-review/code-reviewer.md` now separates core invariants (auth, trust-boundary input validation, secrets, data loss, money writes, resource leaks — which still require factual accuracy) from every other Critical or Important finding, which requires a plausible production trigger and a proportionate fix. Over-engineering is added to `## Look for`.
+- **Autonomous pushback and end-of-run reporting on the receiving end.** `receiving-code-review`, `requesting-code-review`, `delivery` (`SKILL.md` and `implementer-prompt.md`), and `pr-monitor` let agents reject factually wrong, implausible, or over-engineered code-review findings autonomously without pausing (with the orchestrator diff-checking rejected Critical findings in `delivery`, and `pr-monitor` resolving implausible threads that touch no data, security, money, or confirmed step 5 bugs). Rejected findings are logged in the ledger and listed in closing summaries; `ux-review` is unchanged.
+- **Spec and plan deliberation.** `writing-specs` moves cross-harness review before human-partner approval, and both `writing-specs` and `writing-plans` brief reviewers to check for both gaps and over-engineering with up to two rounds of author-reviewer deliberation and brief review notes in the summary.
+- **Updated bundled routing and review stance.** `agent-routing` and `routing/{antigravity,claude,codex}.md` state that routing applies only when dispatching subagents (never delegating direct work off the current harness), default each harness to its own native models with observable specialty triggers (`opus 5-5 high` for mechanical backend/middleware boundaries, `gemini-4-neon high` for UI/UX/design boundaries), route `monitor` to `opus 5-5 high` across all harnesses, route `reviewer` to `gpt 6.2 sol high` (`opus 5-5 high` for Codex-written work), and carry the review stance for ad-hoc dispatches.
+
 ## v10.16.1 (2026-12-01)
 
 Tightens planning, UX review, delivery ordering, and PR monitoring based on multi-PR delivery friction.
