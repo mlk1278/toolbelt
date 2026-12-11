@@ -2,6 +2,14 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.18.0 (2026-12-10)
+
+Adds the user-only `/reflect` skill for high-signal thread retrospectives before closing a thread.
+
+- **New user-only `reflect` skill (`skills/reflect/SKILL.md`, `skills/reflect/agents/openai.yaml`).** Invoked explicitly by your human partner (`disable-model-invocation: true`, Codex `allow_implicit_invocation: false`) across Claude Code, Codex, and Antigravity. Produces a short, read-only chat report grounded in events from the current thread (up to five numbered findings across `[Follow-up]`, `[Guardrail]`, `[Shared code]`, `[Design system]`, `[Docs]`, and `[CI / Workflow]`), or replies `Nothing worth reporting from this thread.` when nothing clears the admission test.
+- **Optional per-project guidance (`.toolbelt/reflect.md`).** Read from the repository root when present for project-specific conventions or areas to watch under the same thread-evidence admission test, documented in `README.md`, `CLAUDE.md`, and `docs/ADOPTING-IN-A-PROJECT.md`.
+- **Test coverage.** Added `reflect` to the `user_only_skills` check in `tests/toolbelt/test-doctrine.sh` and added its word-count ceiling in `tests/toolbelt/test-word-counts.sh`.
+
 ## v10.17.0 (2026-12-09)
 
 Calibrated code reviews against over-engineering on both ends, added two-round spec and plan deliberation, and updated bundled harness routing defaults.
