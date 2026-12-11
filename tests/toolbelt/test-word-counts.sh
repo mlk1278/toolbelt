@@ -35,6 +35,7 @@ ceilings=(
   "skills/configure-routing/SKILL.md:786"
   "skills/unslop/SKILL.md:1270"
   "skills/quorum/SKILL.md:820"
+  "skills/reflect/SKILL.md:500"
   "skills/quick-task/SKILL.md:244"
   "skills/typescript-best-practices/SKILL.md:540"
   "skills/typescript-best-practices/references/patterns.md:720"

@@ -66,6 +66,7 @@ Nothing is required. Each is optional and read only when present:
 | `.toolbelt/pr-policy.md` | Which review providers to await, complexity lanes, timeouts |
 | `.toolbelt/worktree-policy.md` | Port ranges, sidecar containers, and per-worktree resources so parallel worktrees don't collide |
 | `.toolbelt/ux-capture.json` | How `ux-review`'s capture tool starts the app, signs in, styles captures, and which writes and setup calls it allows |
+| `.toolbelt/reflect.md` | Project-specific conventions or areas for `reflect` to watch |
 | `docs/REVIEW-GUIDANCE.md` | Project review conventions; implementers follow them and reviewers check against them |
 | `AGENTS.md` | Entry-point summary — copy from [docs/AGENTS-SNIPPET.md](docs/AGENTS-SNIPPET.md) |
 
@@ -124,6 +125,7 @@ Scratch lands in `.toolbelt/`; add it to `.gitignore`. See [docs/ADOPTING-IN-A-P
 - **writing-skills** - Create and edit skills and other agent-consumed documents (includes testing methodology)
 - **unslop** - Cut AI tells from writing, leaving the exact formats agents rely on alone; you start it by name, agents never do
 - **quorum** - Independent proposals from models you pick, folded into one proposal; you start it with `/quorum`, agents never do
+- **reflect** - Report high-signal follow-ups, guardrail gaps, duplicated patterns, and workflow friction from this thread; you start it with `/reflect`, agents never do
 - **using-toolbelt** - Introduction to the skills system
 
 ## Philosophy

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Reflect"
+  short_description: "Report high-signal follow-ups and workflow friction from this thread"
+  default_prompt: "Use $reflect to report high-signal follow-ups, guardrail gaps, duplicated patterns, and workflow friction from this thread."
+
+policy:
+  allow_implicit_invocation: false
