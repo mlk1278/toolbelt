@@ -2,6 +2,14 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.19.0 (2026-12-18)
+
+Simplifies Toolbelt's review workflow layers and applies balanced middle-ground review guidance across code, spec, and plan reviews.
+
+- **Removed `smell-baseline.md` and de-duplicated review rules.** Dropped the mandatory Fowler smell catalog (`requesting-code-review/smell-baseline.md` and `[SMELLS_FILE]` in `code-reviewer.md` and `delivery/scripts/dispatch-prompt`), removed duplicated review-stance copy-paste from `agent-routing/routing/{antigravity,claude,codex}.md`, consolidated shared spec/plan deliberation rules into `agent-routing/SKILL.md`, and trimmed duplicated `receiving-code-review` restatements in `delivery/implementer-prompt.md` and `pr-monitor/SKILL.md`.
+- **Balanced reuse vs. over-engineering (`code-reviewer.md`, `receiving-code-review`, `writing-specs`, `writing-plans`).** Replaced blanket anti-abstraction rules with explicit support for clean shared primitives planned for multiple modules while flagging overly localized multi-module one-offs as reuse gaps. Required over-engineering findings to propose a concrete simpler alternative, aligned sender/receiver exceptions (invariants, explicit requirements, ownership rules, and behavior-preserving simplifications), and allowed `None` under clean headings instead of padding.
+- **Peer-to-peer receiving, optional follow-up, and clear escalation.** Framed `receiving-code-review` and spec/plan deliberation as peer-to-peer engineering judgment, made follow-up optional (at most one follow-up round / two total; thread resume to clarify vs. fresh dispatch for heavily reworked artifacts; restricted to standalone reviews outside `delivery`), clarified user-in-the-loop vs. unattended tie-breaking, and replaced hardcoded `origin/main` in `requesting-code-review/SKILL.md`.
+
 ## v10.18.0 (2026-12-10)
 
 Adds the user-only `/reflect` skill for high-signal thread retrospectives before closing a thread.
