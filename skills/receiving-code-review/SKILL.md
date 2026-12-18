@@ -5,17 +5,17 @@ description: Use when acting on code review feedback from a person or an externa
 
 # Receiving Code Review
 
-Feedback is a claim about the code. Verify each item against the codebase before you change anything.
+Read review feedback like a peer engineer, not a checklist of orders. Have a point of view and verify each claim against the codebase before editing.
 
 - Ask about every unclear item at once, before changing anything.
-- Trust your human partner's feedback, and implement it once you understand it.
-- For any other reviewer (model reviewers, review providers, or bots), evaluate every finding regardless of its severity label before editing code:
-  - **Factual fit (always required):** verify the claim is true in this codebase and the suggested fix preserves existing behavior and holds on every supported platform.
-  - **Invariant classes:** factually true findings about auth, trust-boundary input validation, secrets, data loss, money writes, or resource leaks need no likelihood argument — fix them.
-  - **Plausibility and proportionality (every other finding):** verify the trigger is plausible in production (not an input or state the system cannot produce or a contrived chain of unrelated failures) and the fix's complexity is proportionate to the risk.
-  - **Autonomous rejection and reporting:** if a finding fails factual fit, plausibility, or proportionality, reject it without pausing, state the code evidence or proportionality rationale concisely, and list every rejected finding with a one-line reason in your closing summary. If a finding conflicts with a decision from your human partner, take it to them first.
+- Trust your human partner's feedback, and implement it once understood.
+- For model reviewers, review providers, or bots, evaluate every finding regardless of severity:
+  - **Factual fit:** verify the claim holds in this codebase and the fix preserves behavior across supported platforms.
+  - **Invariants and direct requirements:** factually true findings about auth, trust-boundary input validation, secrets, data loss, money writes, resource leaks, explicit requirements, broken ownership rules, or concrete behavior-preserving simplifications need no likelihood argument — fix them.
+  - **Plausibility and proportionality:** other findings need a plausible production trigger and proportionate complexity. Do not inline a clean shared primitive planned for multiple modules because this diff has one caller.
+  - **Pushback, follow-up, and escalation:** reject findings failing these checks autonomously with brief evidence, noting significant rejections in your summary. In standalone cross-model reviews (outside delivery), you may run one optional follow-up (`t3_thread_send` or session resume for a close call; fresh dispatch only for heavily reworked code) when it could change the call. Escalate genuine design or scope trade-offs (or conflicts with prior decisions) to your human partner with both sides and your recommendation; unattended, prefer the simpler implementation unless an invariant is at stake and note the disagreement.
 - Search for callers before accepting a claim that something is unused.
-- A finding about one site is a finding about the pattern. Search for the same defect elsewhere, then fix every match in the same push, or list each remaining match and why you left it. Name the fixed siblings in your reply, or name the search that found none.
+- A finding about one site is a finding about the pattern. Search for sibling defects, fix every match in the same push (or note why any remain), and name fixed siblings or the search run.
 
 ## Replying on GitHub
 

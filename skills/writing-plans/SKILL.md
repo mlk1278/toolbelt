@@ -137,11 +137,11 @@ The PR Boundaries table uses these exact columns: `| PR | Outcome | Tasks | Depe
 
 1. Run `bash scripts/plan-check PLAN` and fix everything it reports.
 2. Check the plan against the spec. Every requirement needs a task, and names must agree across tasks.
-3. Route one `reviewer` with specialty `plan` through agent-routing on a harness other than yours, and give it the plan and spec paths. Ask it to check both:
-   - **Gaps and accuracy:** spec coverage, product decisions left to the implementer, PR boundaries and `Risk`, `## Risks`, each `Reuses:`, every `none`, missing or vague `Layout:`, UI with no reachable entry point, artificial serial `Depends on` chains, and rebuilt existing code.
-   - **Over-engineering:** unnecessary abstractions, overly complex task structures, premature PR splits, or simpler and more elegant ways to satisfy the same contract.
-4. Deliberate for at most two rounds (the initial review is round one). Adopt real gap fixes and simplifications, and push back with reasoning on speculative, overly niche, or over-engineered additions. If you pushed back or reworked tasks, send round two with the updated plan, what changed, and why you rejected the rest. Rerun `bash scripts/plan-check PLAN` after any edit. Settle small technical calls autonomously; take any unresolved change of approach to your human partner.
+3. Route one `reviewer` with specialty `plan` through agent-routing on a harness other than the author's, with the plan and spec paths. Ask it to check both (writing `None` if clean):
+   - **Gaps and accuracy:** spec coverage, undecided product calls, PR boundaries and `Risk`, `## Risks`, `Reuses:`, `none` claims, vague `Layout:`, unreachable UI, artificial `Depends on` chains, rebuilt code, and overly localized multi-module concepts.
+   - **Over-engineering:** speculative indirection, complex task splits, or simpler ways to meet the contract — without rejecting clean shared abstractions planned for multiple modules.
+4. Deliberate per `agent-routing`'s **Review stance**, and rerun `bash scripts/plan-check PLAN` after any edit.
 
 ## Handoff
 
-Give your human partner the plan path, the reviewer's harness, and a short summary (including key simplifications adopted and any rejected suggestions with one-line reasons), then wait for approval unless your human partner or the session's instructions say to proceed without it. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.
+Give your human partner the plan path, reviewer harness, and a short summary (material changes, significant rejections with one-line reasons, and any unresolved trade-off), then wait for approval unless told to proceed without it. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.

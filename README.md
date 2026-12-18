@@ -147,7 +147,7 @@ Plugin-infrastructure tests live in `tests/` and run via the relevant `run-*.sh`
 
 Toolbelt began as a fork of [Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://blog.fsck.com) and [Prime Radiant](https://primeradiant.com). The methodology and much of the original skill content came from there. It has since diverged and is maintained independently.
 
-The editorial rules in `writing-skills` and the review smell baseline are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT).
+The editorial rules in `writing-skills` are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT).
 
 `unslop` is adapted from [Lauren Tan's skill in cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) (MIT).
 

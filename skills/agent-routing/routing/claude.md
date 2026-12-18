@@ -10,5 +10,3 @@ You are orchestrating from Claude Code. Apply this routing only when dispatching
 
 Notes:
 - Opus 5-5 high roughly equals fable 5-2 low.
-- Code reviews: Critical or Important findings outside core invariants (auth, trust-boundary input, secrets, data loss, money writes, resource leaks) need a plausible production trigger and a proportionate fix; receiving agents follow `toolbelt:receiving-code-review` and report rejected findings in their closing summary.
-- Spec and plan reviews: check for both gaps and over-engineering, with the author deliberating for at most two rounds.

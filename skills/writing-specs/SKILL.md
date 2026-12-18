@@ -40,14 +40,14 @@ The planner still has to find out whether a shared table exists, and two planner
 
 Check the spec once for placeholders, contradictions, requirements open to two readings, and scope too large for one plan. Fix what you find inline.
 
-Before presenting the spec to your human partner, route a `reviewer` with specialty `spec` through toolbelt:agent-routing on a different harness from yours. If none exists, stop and tell your human partner. Ask it to look for both:
+Before presenting the spec to your human partner, route a `reviewer` with specialty `spec` through toolbelt:agent-routing on a different harness from the author's. If none exists, stop and tell your human partner. Ask it to check both (writing `None` if clean):
 
-- **Gaps and reuse:** missing requirements, ambiguity, places an implementer would have to guess, and pieces being rebuilt that already exist.
-- **Over-engineering:** unnecessary complexity, premature abstractions, or parts that could be simpler, cleaner, and more maintainable while meeting the goal.
+- **Gaps and reuse:** missing requirements, ambiguity, rebuilt existing pieces, and overly localized designs for a concept spanning multiple modules.
+- **Over-engineering:** speculative flexibility, unnecessary indirection without clear cross-module or domain payoff, or unneeded scope — without rejecting clean shared abstractions multiple modules will use. Pair each point with a simpler alternative.
 
-Deliberate for at most two rounds (the initial review is round one). Adopt changes that close real gaps or genuinely simplify the design, and push back with reasoning on suggestions that add unnecessary complexity, chase implausible edge cases, or conflict with the approved intent. If you pushed back or made substantive edits, send round two with the updated spec path, what you adopted, and why you rejected the rest. Settle small technical calls autonomously and commit the revised spec.
+Deliberate per `agent-routing`'s **Review stance**, then commit the revised spec.
 
-Present the spec to your human partner with brief review notes (reviewer harness, key simplifications adopted, rejected suggestions with one-line reasons, and any unresolved design trade-off that needs their call), then ask:
+Present the spec with brief review notes (reviewer harness, material changes, significant rejected points with one-line reasons, and any unresolved trade-off with both sides and your recommendation), then ask:
 
 > "Spec written and committed to `<path>`. Please review it and let me know if you want to make any changes before we start writing out the implementation plan."
 

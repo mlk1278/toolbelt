@@ -149,7 +149,6 @@ case $mode in
     prompt=${prompt//"[SCOPE]"/"$scope"}
     prompt=${prompt//"[RULINGS]"/"${rulings:-None}"}
     prompt=${prompt//"[SLICE]"/"${slice:-all}"}
-    prompt=${prompt//"[SMELLS_FILE]"/"$(dirname "$skill_dir")/requesting-code-review/smell-baseline.md"}
     prompt=${prompt//"[REVIEW_FILE]"/"${package%.diff}.md"}
 
     printf '%s\n' "$prompt" > "$out"
