@@ -2,6 +2,12 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.20.0 (2026-12-19)
+
+- **Code review.** Reviewers and recipients independently assess likelihood and impact. They skip rare, low-impact defects and address costly races, security defects, unmet requirements and recurring problems in everyday use.
+- **Web and UX review.** Code reviewers trace keyboard, touch, focus and state changes that screenshots can miss. UX reviewers flag recurring friction. Optional polish alone no longer starts a fix pass.
+- **Delivery.** The new `dispatch-prompt fix` command gives the original or replacement implementer the review files, assignment, rulings and review criteria. Delivery checks scope expansion alongside rejected Critical findings.
+
 ## v10.19.0 (2026-12-18)
 
 Simplifies Toolbelt's review workflow layers and applies balanced middle-ground review guidance across code, spec, and plan reviews.
