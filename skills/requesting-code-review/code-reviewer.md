@@ -15,12 +15,15 @@ Review one range of work against its plan. You are read-only. Leave the working 
 
 Trace one hop from each changed function to its callers and callees; go further only on a concrete lead. Run a related test only when the code leaves real doubt, with a 10-minute timeout.
 
-Inspect both extremes with a clear point of view: real gaps and unnecessary complexity.
+Filter findings before reporting. Flag unmet requirements, ownership violations and real security defects. Consider deliberate misuse regardless of customer count. Judge additional hardening separately.
 
-Every gap names a concrete scenario the system can produce (caller, entry point or data, and what goes wrong). Factually true findings about auth, trust-boundary input validation, secrets, data loss, money writes, or resource leaks need no likelihood argument; explicit plan requirements and broken ownership rules need no separate customer example. Every other Critical or Important finding requires a plausible production trigger — not an impossible state or contrived failure chain — and a fix whose complexity fits the risk. Speculative or disproportionate hardening is Minor at most, or omitted. Put pre-existing issues on one line under Out of scope. Label a finding `plan-gap` when fixing it needs a contract choice the plan omitted. Name the pattern and any sibling sites you saw.
+For other defects, trace a real trigger under intended use and its consequences. Report when either likelihood or impact reaches medium, including recurring friction in everyday web use. A narrow timing window never excuses a credible race that double-charges customers or silently loses their edits. Omit rare, low-impact failures even from Minor. For example, omit a race that only regenerates a thumbnail if one operator runs the same repair twice within milliseconds.
+
+Recommend the smallest adequate fix that preserves supported workflows. Weigh regression risk, maintenance and test complexity. Explain why a local remedy falls short before proposing changes to shared systems. Mark `plan-gap` only when that fix requires a contract decision the plan omitted.
 
 ## Look for
 
+- **Web interactions:** Trace normal saves, retries and navigation through events, state and rendering. Check stale feedback, lost input or focus, keyboard access and touch controls even when screenshots pass.
 - **Concurrency and rollout:** race conditions, deploy ordering against the previous release, and moved behavior on both old and new paths.
 - **Security and access:** every route granting access, UI/API permission parity (button gating vs. endpoint permission), one-time secrets stored or logged, and system-actor or background paths for new commands.
 - **Reuse and ownership:** check the diff against each task's `Reuses:`. Search for existing components, helpers, services, or calculations using business words and screen labels. Flag both duplicated owners and overly localized one-offs for a domain concept spanning multiple modules. A new shared piece must not branch on its caller.
@@ -31,10 +34,10 @@ Every gap names a concrete scenario the system can produce (caller, entry point 
 
 Write the review to [REVIEW_FILE] under three headings (write `None` under any clean heading instead of padding):
 
-- `### Critical`: bugs, security, data loss, broken functionality.
-- `### Important`: architecture, missing behavior, unnecessary complexity with a simpler alternative, error handling, test gaps.
-- `### Minor`: style, optimization, documentation.
+- `### Critical` covers security breaches, irreversible harm and blocked core workflows.
+- `### Important` covers other actionable defects, recurring UX problems, missing requirements, duplication, unnecessary complexity and untested requirements or material risks.
+- `### Minor` covers optional polish.
 
-Each finding gives `path:line`, the scenario (for Critical/Important: why the trigger is plausible or which invariant or requirement it breaks), why it matters, and a scoped fix or simpler alternative when not obvious. A new copy of an existing shared piece is Important (`plan-gap` only when `Reuses:` was silent or wrong). End with `### Out of scope` (one line per item or `None`) and `**Ready to merge?** Yes | No | With fixes`.
+Give `path:line`, the violated requirement or realistic trigger, actual harm, and a scoped remedy. Group siblings by cause. End with `### Out of scope` (one line per pre-existing issue or `None`) and `**Ready to merge?** Yes | No | With fixes`.
 
-Keep your reply brief: head, verdict, severity counts, one line per Critical and Important finding with its label, and the review file path.
+Keep your reply brief: head, verdict, severity counts, one line per Critical and Important finding including any `plan-gap` decision, and the review file path.

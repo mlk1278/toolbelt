@@ -9,7 +9,7 @@ Take an approved plan from its first PR boundary until every PR is merged and cl
 
 ## What you read
 
-Read the plan, this skill, [branch-lifecycle.md](branch-lifecycle.md), agent-routing with the routing text, using-git-worktrees with the worktree policy, the ledger, and each implementer's reply. Do not read the prompt templates, because `dispatch-prompt` fills them for you. Pass diffs, reviews, and logs by file path instead of loading them into your context. Check an implementer's claim against the diff before you raise it to your human partner.
+Read the plan, this skill, [branch-lifecycle.md](branch-lifecycle.md), agent-routing with the routing text, using-git-worktrees with the worktree policy, the ledger, and each implementer's reply. Pass generated prompts, diffs, reviews and logs by path without reading the templates. Check an implementer's claim against the diff before you raise it to your human partner.
 
 ## Start
 
@@ -32,16 +32,21 @@ You can run up to three implementers at once on independent boundaries with disj
 5. **UX review and Review, together.**
    - Run the Review section's rebase first when it applies. When that rebase moves a boundary with a visible change, send the implementer back to rerun the final capture and the finished-capture check before either review starts.
    - Start the Review and, when ux-review's entry condition holds, run toolbelt:ux-review yourself in the same turn and dispatch its reviewers. Neither waits on the other.
-   - Send the UX review files and the Review's findings to the same implementer in one dispatch.
+   - Combine reviews requiring changes in one fix dispatch below.
 6. **Publish** once the fixes and the UX re-check finish.
 
 ## Review
 
-- Skip the local review when the boundary has `Risk: none`.
+- Skip the local code review when the boundary has `Risk: none`.
 - Otherwise, rebase an unpublished dependent boundary per [branch-lifecycle.md](branch-lifecycle.md). Run `bash scripts/review-package --plan PLAN BASE HEAD`, where BASE is the fork SHA or the new parent head after a rebase.
 - Run `bash scripts/dispatch-prompt reviewer --plan PLAN --boundary N --package FILE`. Dispatch the routed reviewer at the effort set by the row's `Risk` with "Read <printed path> and follow it."
 - If a diff changes more than 2,000 lines, or crosses areas one reader cannot hold at once, split it across up to three reviewers by path slice (`review-package ... -- <paths>` and `dispatch-prompt reviewer ... --slice "<paths>"`). Run them in parallel and merge their findings.
-- Send Critical and Important findings to the same implementer in one dispatch, and copy any capture folder its reply names into `<workspace>/boundary-N-ux/`. Verify any `REBUTTED` or `DISREGARDED` Critical finding against the diff yourself and send it back only if the rejection does not hold; accept other rejected findings autonomously without pausing for your human partner. Log every rejected finding in the ledger. Run no local re-review, because the review providers' next round is the re-check. Take any `plan-gap` finding to your human partner.
+
+## Fix dispatch
+
+- Check the reviewer's summary for `plan-gap`. Take unresolved contract choices to your human partner and record rulings in the relevant briefs before dispatch.
+- For Critical or Important findings or UX `Changes Required`, run `bash scripts/dispatch-prompt fix --plan PLAN --boundary N` with `--code FILE` or `--ux FILE` per affected review. Send "Read <printed path> and follow it" to the same implementer or its replacement.
+- Require a decision per finding and handle `NEEDS_DECISION` as above. Check `git diff --stat BEFORE AFTER` across the fix pass. Verify rejected Critical findings and expanded scope against the diff. Send back unsupported decisions. Log rejections and copy new captures to `<workspace>/boundary-N-ux/`. Providers handle code re-review.
 - Record `Review: clean|fixed|skipped at <SHA>` in the ledger.
 
 ## Publish

@@ -6,6 +6,7 @@
 #   dispatch-prompt implementer --plan PLAN --boundary N --worktree DIR
 #   dispatch-prompt reviewer --package FILE --plan PLAN --boundary N [--slice "PATHS"]
 #   dispatch-prompt reviewer --package FILE --requirements TEXT
+#   dispatch-prompt fix --plan PLAN --boundary N [--code FILE]... [--ux FILE]...
 #
 # implementer: writes one brief per task in the boundary's PR row, in order,
 # and fills implementer-prompt.md into <workspace>/boundary-N-implementer.md.
@@ -13,19 +14,25 @@
 # <workspace>/boundary-N-review[-<slice hash>].md, with the boundary's row as
 # its scope and the briefs that carry `## Rulings`. With --requirements instead
 # of a plan, the prompt lands beside the package.
+# fix: attach review paths to the original assignment without regenerating briefs.
 # Exits non-zero when the boundary is not in the PR Boundaries table or a
 # [PLACEHOLDER] is left unfilled.
 set -euo pipefail
 
 usage() {
-  sed -n '5,8p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '5,9p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
+}
+
+abs_path() {
+  echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 }
 
 [ $# -ge 1 ] || usage
 mode=$1
 shift
 plan='' boundary='' worktree='' package='' slice='' requirements=''
+reviews=()
 while [ $# -gt 0 ]; do
   [ $# -ge 2 ] || usage
   case $1 in
@@ -35,6 +42,11 @@ while [ $# -gt 0 ]; do
     --package) package=$2 ;;
     --slice) slice=$2 ;;
     --requirements) requirements=$2 ;;
+    --code|--ux)
+      [ "$mode" = fix ] || usage
+      [ -f "$2" ] || { echo "no such review: $2" >&2; exit 2; }
+      reviews+=("${1#--}: $(abs_path "$2")")
+      ;;
     *) usage ;;
   esac
   shift 2
@@ -42,10 +54,6 @@ done
 
 here=$(cd "$(dirname "$0")" && pwd)
 skill_dir=$(dirname "$here")
-
-abs_path() {
-  echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
-}
 
 # Check the plan and boundary, then set plan_abs, workspace, and tasks.
 load_boundary() {
@@ -85,6 +93,18 @@ check_filled() {
 }
 
 case $mode in
+  fix)
+    [ "${#reviews[@]}" -gt 0 ] || usage
+    load_boundary
+    original="$workspace/boundary-$boundary-implementer.md"
+    [ -f "$original" ] || { echo "missing implementer prompt: $original" >&2; exit 1; }
+    out="$workspace/boundary-$boundary-fix.md"
+    {
+      printf 'Read %s and its task briefs, including rulings. Implementation is complete. Follow its Fix dispatches section and use %s for code findings.\n\n' "$original" "$(dirname "$skill_dir")/receiving-code-review/SKILL.md"
+      printf -- '- %s\n' "${reviews[@]}"
+    } > "$out"
+    echo "$out"
+    ;;
   implementer)
     [ -n "$worktree" ] && [ -d "$worktree" ] || usage
     load_boundary

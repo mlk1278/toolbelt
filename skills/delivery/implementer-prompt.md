@@ -43,8 +43,15 @@ Keep your reply brief, covering only:
 
 ## Fix dispatches
 
-A later message may send you review findings. For code-review findings (not UX findings or human-partner rulings), follow toolbelt:receiving-code-review: fix confirmed issues and in-scope siblings in one push, reject findings that do not hold up autonomously, and list out-of-scope siblings with their location without widening the PR. When a fix changes what a screen shows, capture that screen again into a new folder after committing the fix, and name that folder. Reply with one line per finding:
+Apply toolbelt:receiving-code-review independently before editing. Justify fixes by requirement, material test gap, concrete simplification or evidence of medium or higher risk. Group duplicates. Keep the Work section's scope and decision rules. Honor human rulings.
 
-- `fixed <sha>; siblings: <sites fixed | none (<search run>)>`
-- `REBUTTED: <code or test evidence>`
-- `DISREGARDED: <why implausible, overly niche, or over-engineered>`
+Fix UX blockers and shoulds. Explain each nit decision. Commit accepted fixes together, report checks, list out-of-scope siblings and recapture affected screens at the fix commit in a new folder. Name it.
+
+Give one line per code finding.
+
+- `fixed <sha> — <justification, remedy, siblings or search>`
+- `REBUTTED — <contrary evidence>`
+- `DISREGARDED — <why rare and low-impact, or optional polish>`
+- `NEEDS_DECISION — <choice, options, recommendation>`
+
+Justify each new module touched or shared interface changed.

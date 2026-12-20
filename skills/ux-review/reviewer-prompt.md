@@ -42,7 +42,7 @@ As a career front-end designer who would put their name on it: Does it look plan
 
 ## Findings
 
-Report every genuine defect ranked by user cost, one finding per cause. Returning clean is valid; do not invent findings. Name severity, image, region, state, width, observation, user impact, fix goal, and component file when known. Reserve `blocker` and `should` for real user traps or clear criteria/design-reference breaks; keep minor polish and unbacked preferences as non-blocking `nit`s and never escalate nits to force another round.
+Report every genuine defect ranked by user cost, one finding per cause. Returning clean is valid; do not invent findings. Name severity, image, region, state, width, observation, user impact, fix goal, and component file when known. Use `blocker` or `should` for real user traps, recurring friction in ordinary use or clear criteria/design-reference breaks. Keep optional polish as non-blocking `nit`s. Omit unsupported preferences.
 
 Every statement about what a screen shows must match your inventory. Describe sizes and positions relative to their neighbors rather than in pixels. Use the supplied interaction results and measurements for behavior, contrast ratios, and tap sizes, because screenshots alone do not establish them. Mark a claim not evidenced when the evidence it needs is absent; missing evidence can block a criterion. Component imports belong to code review.
 

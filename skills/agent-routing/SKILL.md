@@ -47,7 +47,7 @@ A reviewer runs on a different harness from the implementer's. If the routing te
 
 Apply this framing to `code`, `spec`, and `plan` reviews (leave `ux`, `gate`, and `actor` reviews unchanged):
 
-- **Code reviews:** When dispatching without `code-reviewer.md`, ask for both real gaps (core invariants, explicit requirements, ownership, or plausible production triggers with proportionate fixes) and unnecessary complexity paired with a simpler alternative — without rejecting clean shared abstractions planned for multiple modules. Receiving agents follow `toolbelt:receiving-code-review`.
+- **Code reviews:** When dispatching without `code-reviewer.md`, request unmet requirements, security defects, real user harm (including routine web friction) and unnecessary complexity with simpler alternatives. Omit rare low-impact defects. Receiving agents follow `toolbelt:receiving-code-review`.
 - **Spec and plan reviews:** Ask for both gaps (including overly localized multi-module concepts) and unnecessary complexity or scope (`None` if clean). Read feedback like a peer engineer: adopt real fixes and simplifications, and push back with reasoning on anything off-base or overly complex. Optionally run one follow-up round (two total) when it could change the call (continue the thread to clarify; fresh dispatch if heavily reworked). Settle technical calls autonomously; bring unresolved trade-offs to your human partner with both sides and your recommendation (unattended, prefer the simpler design unless a core invariant or settled decision is at stake, and note the trade-off).
 
 ## Precedence

@@ -31,7 +31,7 @@ Route a `reviewer` with specialty `ux`. Send the image paths, the design referen
 
 ## Fixes and the re-check
 
-At a gate, the review files go to the author, who fixes every blocker and should, and takes or declines each nit with a one-line reason. The author retakes only the shots the fix touched, into a new folder, and keeps the earlier folders for the before images.
+Nits alone pass. For `Changes Required`, send the affected reviews to the author, who fixes every blocker and should and explains each nit decision. The author retakes only affected shots into a new folder and keeps the earlier folders for before images.
 
 Send the new brief to the same reviewer with separate before and after images per finding. The re-check answers only whether each finding is fixed and whether the fix broke a neighboring state; it does not open a new review. Repeat while each re-check closes findings. If a blocker or should stays open after the author calls it fixed, take both images to your human partner at the reviewer's severity.
 

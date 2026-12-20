@@ -356,6 +356,35 @@ PLAN
         echo "    path: $slice_prompt"
     fi
 
+    local fix code="$ws/code review.md" slice="$ws/slice.md" ux="$ws/ux.md"
+    touch "$code" "$slice" "$ux"
+    fix="$(cd "$repo" && "$SCRIPTS/dispatch-prompt" fix --plan delivery-plan.md --boundary 1 \
+        --code "$code" --code "$slice" --ux "$ux")"
+    if [[ "$fix" == "$ws/boundary-1-fix.md" ]] \
+        && grep -Fq "$prompt_path" "$fix" && grep -Fq "$code" "$fix" \
+        && grep -Fq "$REPO_ROOT/skills/receiving-code-review/SKILL.md" "$fix" \
+        && grep -Fq "$slice" "$fix" && grep -Fq "$ux" "$fix" \
+        && grep -Fq 'Keep the old name.' "$ws/task-2-brief.md"; then
+        pass "fix dispatch reuses the original prompt and rulings with every code and UX review"
+    else
+        fail "fix dispatch dropped context"
+    fi
+    if (cd "$repo" && "$SCRIPTS/dispatch-prompt" fix --plan delivery-plan.md --boundary 1 --ux "$ux" --code absent.md) >/dev/null 2>&1; then
+        fail "fix dispatch accepted a missing review"
+    else
+        pass "fix dispatch rejects a missing review"
+    fi
+    if (cd "$repo" && "$SCRIPTS/dispatch-prompt" fix --plan delivery-plan.md --boundary 1) >/dev/null 2>&1; then
+        fail "fix dispatch accepted no reviews"
+    else
+        pass "fix dispatch requires at least one review"
+    fi
+    if (cd "$repo" && "$SCRIPTS/dispatch-prompt" fix --plan delivery-plan.md --boundary 2 --code "$code") >/dev/null 2>&1; then
+        fail "fix dispatch accepted a missing implementer prompt"
+    else
+        pass "fix dispatch requires the original implementer prompt"
+    fi
+
     echo ""
     if [[ "$FAILURES" -ne 0 ]]; then
         echo "FAILED: $FAILURES assertion(s)."
