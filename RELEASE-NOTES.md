@@ -2,6 +2,11 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.21.0 (2026-12-24)
+
+- **Middle Ground.** Spec and plan reviewers now explain which requirements are missing or how a risk could affect the target customer at the expected scale. They also suggest simpler ways to meet the goal.
+- **Review decisions.** Authors independently weigh each finding against the cost of fixing it. They can accept a problem, choose a simpler remedy and explain why they deferred or rejected other suggestions.
+
 ## v10.20.1 (2026-12-23)
 
 Agents can ask multiple clarifying questions in one message during brainstorming, spec writing, and `/quorum`.
