@@ -2,6 +2,10 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.20.1 (2026-12-23)
+
+Agents can ask multiple clarifying questions in one message during brainstorming, spec writing, and `/quorum`.
+
 ## v10.20.0 (2026-12-19)
 
 - **Code review.** Reviewers and recipients independently assess likelihood and impact. They skip rare, low-impact defects and address costly races, security defects, unmet requirements and recurring problems in everyday use.
