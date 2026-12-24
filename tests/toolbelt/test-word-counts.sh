@@ -11,6 +11,7 @@ ceilings=(
   "skills/using-toolbelt/SKILL.md:290"
   "skills/verification-before-completion/SKILL.md:220"
   "skills/receiving-code-review/SKILL.md:345"
+  "skills/middle-ground/SKILL.md:450"
   "skills/writing-skills/SKILL.md:990"
   "skills/writing-skills/testing-skills-with-subagents.md:540"
   "skills/systematic-debugging/SKILL.md:340"

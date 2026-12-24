@@ -108,6 +108,7 @@ Scratch lands in `.toolbelt/`; add it to `.gitignore`. See [docs/ADOPTING-IN-A-P
 - **interactive-design** - Frontend-first prototyping against fixture-backed API contracts
 - **hill-climb** - Improve an existing screen, workflow, or product outcome in measured attempts, from polishing one screen in one session to a multi-round campaign across many inputs
 - **writing-plans** - Detailed implementation plans
+- **middle-ground** - Review specs and plans for missing requirements, realistic risks and work the customer doesn't need yet
 - **requesting-code-review** - Pre-review checklist
 - **receiving-code-review** - Verify feedback against the code before acting on it
 - **using-git-worktrees** - Parallel development branches

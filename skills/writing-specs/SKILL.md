@@ -40,14 +40,9 @@ The planner still has to find out whether a shared table exists, and two planner
 
 Check the spec once for placeholders, contradictions, requirements open to two readings, and scope too large for one plan. Fix what you find inline.
 
-Before presenting the spec to your human partner, route a `reviewer` with specialty `spec` through toolbelt:agent-routing on a different harness from the author's. If none exists, stop and tell your human partner. Ask it to check both (writing `None` if clean):
+Use `toolbelt:middle-ground` (required) to request and evaluate the spec review. Ask the reviewer to check for missing requirements, ambiguity, rebuilt existing pieces and concepts confined to one module that other modules will need. Commit the revised spec.
 
-- **Gaps and reuse:** missing requirements, ambiguity, rebuilt existing pieces, and overly localized designs for a concept spanning multiple modules.
-- **Over-engineering:** speculative flexibility, unnecessary indirection without clear cross-module or domain payoff, or unneeded scope — without rejecting clean shared abstractions multiple modules will use. Pair each point with a simpler alternative.
-
-Deliberate per `agent-routing`'s **Review stance**, then commit the revised spec.
-
-Present the spec with brief review notes (reviewer harness, material changes, significant rejected points with one-line reasons, and any unresolved trade-off with both sides and your recommendation), then ask:
+Present the spec with the review notes, then ask:
 
 > "Spec written and committed to `<path>`. Please review it and let me know if you want to make any changes before we start writing out the implementation plan."
 

@@ -137,11 +137,9 @@ The PR Boundaries table uses these exact columns: `| PR | Outcome | Tasks | Depe
 
 1. Run `bash scripts/plan-check PLAN` and fix everything it reports.
 2. Check the plan against the spec. Every requirement needs a task, and names must agree across tasks.
-3. Route one `reviewer` with specialty `plan` through agent-routing on a harness other than the author's, with the plan and spec paths. Ask it to check both (writing `None` if clean):
-   - **Gaps and accuracy:** spec coverage, undecided product calls, PR boundaries and `Risk`, `## Risks`, `Reuses:`, `none` claims, vague `Layout:`, unreachable UI, artificial `Depends on` chains, rebuilt code, and overly localized multi-module concepts.
-   - **Over-engineering:** speculative indirection, complex task splits, or simpler ways to meet the contract — without rejecting clean shared abstractions planned for multiple modules.
-4. Deliberate per `agent-routing`'s **Review stance**, and rerun `bash scripts/plan-check PLAN` after any edit.
+3. Use `toolbelt:middle-ground` (required) to request and evaluate the plan review. Send the plan and spec paths. Ask the reviewer to check spec coverage, undecided product calls, PR boundaries and `Risk`, `## Risks`, `Reuses:`, `none` claims, vague `Layout:`, unreachable UI, artificial `Depends on` chains, rebuilt code and unnecessary task splits.
+4. Rerun `bash scripts/plan-check PLAN` after any edit.
 
 ## Handoff
 
-Give your human partner the plan path, reviewer harness, and a short summary (material changes, significant rejections with one-line reasons, and any unresolved trade-off), then wait for approval unless told to proceed without it. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.
+Give your human partner the plan path and review notes, then wait for approval unless told to proceed without it. Once approved, invoke toolbelt:delivery with the plan path. Do NOT invoke any other skill.

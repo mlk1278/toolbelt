@@ -184,6 +184,15 @@ else
   fail "structure_fixtures: passing should report nothing"
 fi
 
+# Both authors must use the shared pre-implementation review skill.
+for author in writing-specs writing-plans; do
+  if grep -qF 'toolbelt:middle-ground' "skills/$author/SKILL.md"; then
+    ok "$author references middle-ground"
+  else
+    fail "$author missing middle-ground reference"
+  fi
+done
+
 # user_only_skills: only your human partner can start these, on either
 # harness, and no skill hands off to them, by toolbelt: name or by an
 # "invoke ... <name>" line.

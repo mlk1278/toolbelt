@@ -1,0 +1,4 @@
+interface:
+  display_name: "Middle Ground"
+  short_description: "Review specs and plans for gaps and unnecessary scope"
+  default_prompt: "Use $middle-ground to review this spec or plan against the customer's needs and expected scale."
