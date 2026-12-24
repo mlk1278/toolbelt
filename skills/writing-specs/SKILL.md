@@ -11,7 +11,7 @@ You normally arrive from brainstorming with a design your human partner approved
 
 ## 1. Gather context
 
-On direct entry, have background subagents explore prior art, the affected code and screens, and relevant docs. Ask your human partner only what they alone know. When an open decision changes what gets built, ask one question per message. If several decisions are open, switch to the brainstorming skill instead.
+On direct entry, have background subagents explore prior art, the affected code and screens, and relevant docs. Ask your human partner only what they alone know. If several decisions about what gets built are open, switch to the brainstorming skill.
 
 Whether you entered directly or arrived from brainstorming, delegate searches for what the app already shows or does through agent-routing. Send a narrow question to `lookup` and tell it to stop at the first complete answer. Send a wide question to `explorer`. The first time you delegate, tell your human partner in one line which routes you are using and that they can name a different model. Do not wait for a reply.
 

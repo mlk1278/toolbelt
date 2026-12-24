@@ -16,7 +16,7 @@ Dispatch nothing until your human partner has confirmed which models write, at w
 
 ## Settle the brief
 
-Ask your human partner these, one question at a time, and skip any their message already answers.
+Ask your human partner the following questions, skipping any they already answered.
 
 1. Ask what the proposals should cover: the problem in their words, and what a good outcome looks like.
 2. Ask which models should write, and at what effort. List the models you can launch from this harness, and what AGX adds, before asking.

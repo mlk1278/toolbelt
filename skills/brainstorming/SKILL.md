@@ -15,7 +15,7 @@ Create a todo for each item and complete them in order.
 
 1. **Explore project context.** Read the relevant files, docs, and recent commits.
 2. **Assess scope.** Split independent subsystems into sub-projects; design the first one and backlog the rest.
-3. **Ask clarifying questions.** Ask one question at a time until you can state the design.
+3. **Ask clarifying questions.** You can ask related questions together.
 4. **Propose approaches.** When several approaches are viable, present them with trade-offs and your recommendation.
 5. **Present the design.** Walk through the design in sections and get approval after each one.
 6. **Hand off.** Once every section is approved, invoke `toolbelt:writing-specs`, or the skill named by an accepted frontend-first offer. Do NOT invoke any other skill.
