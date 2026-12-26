@@ -48,11 +48,13 @@ Codex does not run hooks shipped inside plugins, so project agent routing needs 
 agy plugin install https://github.com/mlk1278/toolbelt
 ```
 
-Or install directly from a local checkout:
+That makes a copy, so repeat it after each release. To always run the current version instead, keep a checkout on `main` and list its path in `~/.gemini/config/plugins.json`:
 
-```bash
-agy plugin install /path/to/toolbelt
+```json
+{ "entries": [{ "path": "/path/to/toolbelt" }] }
 ```
+
+Use one or the other. Remove an installed copy with `agy plugin uninstall toolbelt`. Anywhere with its own `~/.gemini`, such as a container, needs its own `plugins.json` and the checkout at the same path.
 
 Antigravity reads `.antigravity-plugin/plugin.json` and runs the root `hooks.json` `SessionStart` hooks natively (`using-toolbelt` bootstrap plus `.toolbelt/routing/antigravity.md` routing injection), with no separate setup step. Start a fresh session afterward.
 
