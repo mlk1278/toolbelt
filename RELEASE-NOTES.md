@@ -2,6 +2,12 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.22.0 (2026-12-26)
+
+- **Projects own how their screens look.** Specs, plans, prototypes and reviews no longer name an existing screen to match, and a new screen no longer needs an approved mockup first. An approved mockup is still followed. Plans say who uses a screen and what matters most on it; the implementer designs the rest under the project's own rules.
+- **Front-end process is unchanged.** Agents still look for shared pieces, list the screens they plan to change, inspect their own captures and get an independent UX review. Reviewers now receive the project's instructions file and any approved mockup.
+- **Antigravity.** The README explains how to run Toolbelt from a live checkout through `plugins.json`, so it no longer falls behind releases.
+
 ## v10.21.0 (2026-12-24)
 
 - **Middle Ground.** Spec and plan reviewers now explain which requirements are missing or how a risk could affect the target customer at the expected scale. They also suggest simpler ways to meet the goal.
