@@ -27,8 +27,8 @@ Commit the spec to `docs/toolbelt/specs/YYYY-MM-DD-<topic>-design.md`, or to the
 Every spec includes a **What already exists** section. For each piece of information the feature shows and each calculation or decision it makes, state where the app already handles it. Name the screen or the shared piece that owns it, or note that none exists. When the same thing will appear in more than one place, state whether it will be shared from the start, what must stay identical everywhere, and what each place may do differently. Name screens and concepts here, not files; file paths and symbols belong in the plan.
 
 <Good>
-Line items already appear on the estimate and invoice screens through one shared line-items table, and line totals come from one shared money helper. The new visit summary shows line items too, so it uses the same table and adds a Visit column. It matches the invoice screen's column order and totals row.
-The planner knows exactly what to search for and which screen to match.
+Line items already appear on the estimate and invoice screens through one shared line-items table, and line totals come from one shared money helper. The new visit summary shows line items too, so it uses the same table and adds a Visit column.
+The planner knows exactly what to search for.
 </Good>
 
 <Bad>

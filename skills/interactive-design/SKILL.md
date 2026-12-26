@@ -18,7 +18,7 @@ For the third entry, read [iteration-mode.md](iteration-mode.md) first.
 1. Work in an isolated worktree, invoking `toolbelt:using-git-worktrees` if you are not already in one. The backend plan executes on this branch later.
 2. Read `.toolbelt/prototyping.md` if it exists to learn where fixture routes live, how to run the dev server, and what seed-data conventions apply. If it is absent, infer those conventions and record your inferences in the ledger header.
 3. Before the first edit, find the existing screens that show the same information and the shared pieces they use. Delegate the search through agent-routing when you do not already know them. Use or extend a shared piece instead of building a second one beside it.
-4. Create the ledger described in Section 7 and start the dev server. In the ledger header, record the screen each changed area matches and any difference you intend.
+4. Create the ledger described in Section 7 and start the dev server.
 
 ## 2. The fixture gate
 
@@ -35,7 +35,7 @@ Edit directly in this session, with no subagents and no per-iteration review. Co
 ## 4. Exit
 
 1. Reconcile the code and the ledger: confirm that every marker has a matching ledger entry, every `[FIXTURE]` or `[EXISTING — EXTENDED]` entry has a marker, and the recorded shapes match the fixtures. Delete any dead routes.
-2. Write `.toolbelt/ux/matrix.json` following `../ux-review/matrix.md` for every screen the criteria name. Run `../ux-review/scripts/ux-capture` against the prototype into `.toolbelt/ux/baseline/`. Under the ledger's **Acceptance criteria**, record the prototype's visual and interaction criteria, including the empty and error states, both absolute paths, and the prototype commit SHA. For each screen with an existing match, include "matches <screen> in hierarchy, spacing, information order, and actions" and name any intended difference. Stop the dev server.
+2. Write `.toolbelt/ux/matrix.json` following `../ux-review/matrix.md` for every screen the criteria name. Run `../ux-review/scripts/ux-capture` against the prototype into `.toolbelt/ux/baseline/`. Under the ledger's **Acceptance criteria**, record the prototype's visual and interaction criteria, including the empty and error states, both absolute paths, and the prototype commit SHA. Stop the dev server.
 3. Present the contract inventory to your human partner.
 4. On approval, invoke `toolbelt:writing-specs`, or in iteration mode the route that [iteration-mode.md](iteration-mode.md) confirms. Do NOT invoke any other skill.
 
@@ -62,7 +62,7 @@ During delivery, the implementer stops with `NEEDS_DECISION`. Once your human pa
 
 ## 7. The ledger
 
-`.toolbelt/prototype/<feature-slug>/contracts.md` starts with a header naming the feature, branch, marker, and the screen each changed area matches with any intended difference. After the header, add one entry per endpoint, GraphQL operation, or RPC procedure with its request shape, response shape, and error statuses. Each marker's endpoint id resolves to exactly one entry.
+`.toolbelt/prototype/<feature-slug>/contracts.md` starts with a header naming the feature, branch, and marker. After the header, add one entry per endpoint, GraphQL operation, or RPC procedure with its request shape, response shape, and error statuses. Each marker's endpoint id resolves to exactly one entry.
 
 | Status | Fields |
 |---|---|

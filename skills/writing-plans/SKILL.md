@@ -62,8 +62,8 @@ You may propose a new shared component, helper, or service when it makes the app
 Plan moving existing screens onto a new shared piece in the same plan, splitting the move into PRs by the normal size rule. Only your human partner may defer the move at plan approval. Never defer it silently as a follow-up.
 
 <Good>
-`**Reuses:**` `LineItemsTable` in `src/components/line-items-table.tsx`, which owns the row layout, quantity and price columns, and totals row. This screen passes in its own rows and an `onChange` callback. Match the invoice screen: same column order, spacing, and totals. Line totals come from `lineTotal` in `src/lib/money.ts`.
-The implementer knows exactly what to use, what to pass in, and which screen to match.
+`**Reuses:**` `LineItemsTable` in `src/components/line-items-table.tsx`, which owns the row layout, quantity and price columns, and totals row. This screen passes in its own rows and an `onChange` callback. Line totals come from `lineTotal` in `src/lib/money.ts`.
+The implementer knows exactly what to use and what to pass in.
 </Good>
 
 <Bad>
@@ -85,8 +85,8 @@ Every new record type then edits the shared table.
 
 - **Files:** the files expected to change.
 - **Contract:** what the task makes true.
-- **Reuses:** one of three things. Name existing code this task uses or extends instead of writing its own, giving its path, symbol, and a few words on what it does. Or name the shared piece this task creates and its callers in this plan. Or write `none — <why>`, naming the search that found nothing. For user-visible work, also name the screen to match, what has to look the same, what legitimately differs, and which side owns each difference.
-- **Layout:** include this only on a task that creates or reshapes something the user sees. State who uses it and what they decide there, list the facts in order of importance, and say where the main action sits. Explain how it adapts in its narrowest container and on a phone, and list the states to capture. Name the approved mockup or prototype when one exists. A new screen with no close match needs one rendered first with its hardest data for your human partner to approve. A change inside an already-approved shape names the screen to match in `Reuses:` instead.
+- **Reuses:** one of three things. Name existing code this task uses or extends instead of writing its own, giving its path, symbol, and a few words on what it does. Or name the shared piece this task creates and its callers in this plan. Or write `none — <why>`, naming the search that found nothing.
+- **Layout:** include this only on a task that creates or reshapes something the user sees. State who uses it and what they decide there, list the facts and actions in order of importance, and list the states to capture. Name any mockup or prototype your human partner approved. Leave how it looks to the implementer and the project's design rules.
 - **Interfaces:** include this only on a task whose output another task in the plan uses. Name what it consumes and produces, with shapes.
 - **Proves:** one line per decided behavior, with guards marked `(guard)`.
 - **Verify:** the command that proves the task.

@@ -14,20 +14,18 @@ When the app will not run or nothing can be captured, the review cannot run and 
 **Entry:** the author's final capture folder; the finished-capture check's output line, or the capture's commit when the project has no check; the plan path; and for each changed piece, its page, its review shots, each one's focus, and the task numbers that cover it.
 **Exit:** `Pass` with the capture commit only when every changed piece passes; else `Changes Required` with the review files. This skill fixes nothing.
 
-Read the design reference path from `.toolbelt/ux-policy.md`. Group related changed pieces on the same page or flow into one `reviewer` with specialty `ux` through agent-routing (typically one or two reviewers per PR, not one per card or dialog), dispatched in one turn. Send each:
+The project's design rules are in the file `.toolbelt/ux-policy.md` names, else in that policy and the project's instructions file. Group related changed pieces on the same page or flow into one `reviewer` with specialty `ux` through agent-routing (typically one or two reviewers per PR, not one per card or dialog), dispatched in one turn. Send each:
 
 - The capture brief's path, that group's review shots, and each focus (changed component or whole screen). Tell the reviewer to read only those shots, since too many shots hides fine defects.
 - The plan path and the tasks whose acceptance criteria and `Layout:` notes cover those pieces.
-- The design reference path, and [reviewer-prompt.md](reviewer-prompt.md) as an absolute path to follow.
+- The path of the design rules, and [reviewer-prompt.md](reviewer-prompt.md) as an absolute path to follow.
 - A review file path in the capture folder, overriding the one in the brief since reviewers share a brief.
-
-The author captures any screen the plan names to match as a reference, and the dispatch marks it as one.
 
 ## Asked to check screens
 
 Use the images supplied. When none are, capture the named pages with the project's capture command, as its UX policy describes. When the project has no capture command, review the images supplied and say that nothing could be captured.
 
-Route a `reviewer` with specialty `ux`. Send the image paths, the design reference path when the project has one, and the absolute path of [reviewer-prompt.md](reviewer-prompt.md). Say that no criteria were supplied, so the reviewer skips its criteria pass and returns findings with no verdict. No plan or branch is needed, and partial evidence is fine.
+Route a `reviewer` with specialty `ux`. Send the image paths, the path of the project's design rules when it has any, and the absolute path of [reviewer-prompt.md](reviewer-prompt.md). Say that no criteria were supplied, so the reviewer skips its criteria pass and returns findings with no verdict. No plan or branch is needed, and partial evidence is fine.
 
 ## Fixes and the re-check
 
