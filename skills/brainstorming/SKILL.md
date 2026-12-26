@@ -31,7 +31,7 @@ Create a todo for each item and complete them in order.
 
 - Cover architecture, components, data flow, error handling, and testing, each scaled to its own complexity.
 - Split the system into units with one purpose and clear interfaces. If a consumer has to read a unit's internals, the boundary is wrong.
-- Follow existing patterns. Fix existing problems only where they affect this work.
+- Follow the project's conventions. Fix existing problems only where they affect this work.
 
 ## Frontend-first offer
 

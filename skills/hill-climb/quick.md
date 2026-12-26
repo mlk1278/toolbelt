@@ -10,7 +10,7 @@ Before editing, write down:
 
 - **User and task:** who uses the screen, what they are trying to do, and where they get stuck.
 - **Outcome:** one observable improvement and how you will check it, such as "the next action is visible without opening a menu" or "two similar records each show a field that tells them apart".
-- **Must still work:** the actions, roles, and states that must survive, the files or surfaces in scope, and the existing patterns to follow.
+- **Must still work:** the actions, roles, and states that must survive, the files or surfaces in scope, and the project conventions that apply.
 - **Setup:** starting state, test data, role, and screen size, including one realistic case with long text or dense data.
 
 Capture the baseline with that setup.
