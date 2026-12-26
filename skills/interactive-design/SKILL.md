@@ -18,7 +18,7 @@ For the third entry, read [iteration-mode.md](iteration-mode.md) first.
 1. Work in an isolated worktree, invoking `toolbelt:using-git-worktrees` if you are not already in one. The backend plan executes on this branch later.
 2. Read `.toolbelt/prototyping.md` if it exists to learn where fixture routes live, how to run the dev server, and what seed-data conventions apply. If it is absent, infer those conventions and record your inferences in the ledger header.
 3. Before the first edit, find the existing screens that show the same information and the shared pieces they use. Delegate the search through agent-routing when you do not already know them. Use or extend a shared piece instead of building a second one beside it.
-4. Create the ledger described in Section 7 and start the dev server.
+4. Create the ledger described in Section 7 and start the dev server. In the ledger header, list each screen you plan to change and what will change on it.
 
 ## 2. The fixture gate
 
@@ -62,7 +62,7 @@ During delivery, the implementer stops with `NEEDS_DECISION`. Once your human pa
 
 ## 7. The ledger
 
-`.toolbelt/prototype/<feature-slug>/contracts.md` starts with a header naming the feature, branch, and marker. After the header, add one entry per endpoint, GraphQL operation, or RPC procedure with its request shape, response shape, and error statuses. Each marker's endpoint id resolves to exactly one entry.
+`.toolbelt/prototype/<feature-slug>/contracts.md` starts with a header naming the feature, branch, marker, and each screen you plan to change with its planned changes. After the header, add one entry per endpoint, GraphQL operation, or RPC procedure with its request shape, response shape, and error statuses. Each marker's endpoint id resolves to exactly one entry.
 
 | Status | Fields |
 |---|---|
