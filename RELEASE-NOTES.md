@@ -2,6 +2,11 @@
 
 Toolbelt is a fork of [Superpowers](https://github.com/obra/superpowers). It diverged at upstream v6.1.1 (2026-07-02); every release up to and including that one is upstream's work, and those notes live at https://github.com/obra/superpowers.
 
+## v10.23.0 (2026-12-27)
+
+- **Lean `agent-routing` without silent overrides.** `agent-routing` now tells agents to follow the project's routing doc as written (model, effort, and dispatch instructions) without overriding or escalating it. Removed the automatic `Risk: high` effort bump (both from `agent-routing` and `delivery`), the hardcoded AGX/`claude -p` dispatch rule, the duplicated review-stance block, the outage ceremony, and setup boilerplate.
+- **`Risk: none` still skips local review.** `delivery` continues to skip local code review on `Risk: none` boundaries; all other boundaries use the routed reviewer's configured effort.
+
 ## v10.22.0 (2026-12-26)
 
 - **Projects own how their screens look.** Specs, plans, prototypes and reviews no longer name an existing screen to match, and a new screen no longer needs an approved mockup first. An approved mockup is still followed. Plans say who uses a screen and what matters most on it; the implementer designs the rest under the project's own rules.
