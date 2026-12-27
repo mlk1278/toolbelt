@@ -32,7 +32,7 @@ ceilings=(
   "skills/delivery/branch-lifecycle.md:385"
   "skills/delivery/implementer-prompt.md:1010"
   "skills/pr-monitor/SKILL.md:770"
-  "skills/agent-routing/SKILL.md:945"
+  "skills/agent-routing/SKILL.md:350"
   "skills/configure-routing/SKILL.md:786"
   "skills/unslop/SKILL.md:1270"
   "skills/quorum/SKILL.md:820"

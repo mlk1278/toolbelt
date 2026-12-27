@@ -39,7 +39,7 @@ You can run up to three implementers at once on independent boundaries with disj
 
 - Skip the local code review when the boundary has `Risk: none`.
 - Otherwise, rebase an unpublished dependent boundary per [branch-lifecycle.md](branch-lifecycle.md). Run `bash scripts/review-package --plan PLAN BASE HEAD`, where BASE is the fork SHA or the new parent head after a rebase.
-- Run `bash scripts/dispatch-prompt reviewer --plan PLAN --boundary N --package FILE`. Dispatch the routed reviewer at the effort set by the row's `Risk` with "Read <printed path> and follow it."
+- Run `bash scripts/dispatch-prompt reviewer --plan PLAN --boundary N --package FILE`. Dispatch the routed reviewer with "Read <printed path> and follow it."
 - If a diff changes more than 2,000 lines, or crosses areas one reader cannot hold at once, split it across up to three reviewers by path slice (`review-package ... -- <paths>` and `dispatch-prompt reviewer ... --slice "<paths>"`). Run them in parallel and merge their findings.
 
 ## Fix dispatch

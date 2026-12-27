@@ -82,7 +82,7 @@ Scratch lands in `.toolbelt/`; add it to `.gitignore`. See [docs/ADOPTING-IN-A-P
 
 3. **writing-plans** - Activates with an approved spec. Splits the work into PR boundaries, each with a risk level, and tasks that state their files, contract, what proves them, and a verify command; the implementer writes the code. Reviewed on a different harness, then waits for your approval.
 
-4. **delivery** - Activates with an approved plan. Per PR boundary: creates a worktree, dispatches one implementer for all of the boundary's tasks, runs one review scaled to the boundary's risk, then hands the branch to a pr-monitor that owns CI, review, fixes, and merge.
+4. **delivery** - Activates with an approved plan. Per PR boundary: creates a worktree, dispatches one implementer for all of the boundary's tasks, runs one independent review unless `Risk` is `none`, then hands the branch to a pr-monitor that owns CI, review, fixes, and merge.
 
 5. **finishing-a-development-branch** - Run by the pr-monitor, or directly when you finish work by hand. Verifies tests, then merges, opens a PR, keeps, or discards the branch.
 
